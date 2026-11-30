@@ -120,7 +120,7 @@ html.explore .nav{visibility:hidden}
 .tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .tile{transition:transform .6s cubic-bezier(.2,.8,.2,1),box-shadow .6s;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);aspect-ratio:1.15;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:14px;text-align:center;background:linear-gradient(180deg,rgba(248,248,250,.78),rgba(242,242,244,.7));border-radius:12px;box-shadow:0 1px 0 #fff inset,0 0 0 1px rgba(18,18,20,.03)}
 .tile b{font:500 clamp(16px,1.7vw,21px)/1.1 var(--disp);letter-spacing:-.03em;color:var(--ink)}
-.tile span{font-size:11.5px;color:var(--ink-3)}
+.tile span{font:500 18px/1.1 var(--hand);color:var(--ink-3)}
 @media (max-width:860px){.split{grid-template-columns:minmax(0,1fr)}.split .txt{position:static}}
 @media (max-width:480px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
@@ -131,7 +131,7 @@ html.explore .nav{visibility:hidden}
 .case{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:start}
 .case .txt{display:flex;flex-direction:column;gap:24px}
 .chips{display:inline-flex;flex-wrap:wrap;gap:6px;vertical-align:middle;margin-right:8px;transform:translateY(-4px)}
-.chip{display:inline-flex;align-items:center;gap:5px;min-height:24px;padding:0 9px;border-radius:999px;box-shadow:inset 0 0 0 1px var(--line-2);font:500 11px var(--sans);color:var(--ink-3);letter-spacing:0}
+.chip{display:inline-flex;align-items:center;gap:5px;min-height:26px;padding:0 10px;border-radius:999px;box-shadow:inset 0 0 0 1px var(--line-2);font:600 17px var(--hand);color:var(--ink-3);letter-spacing:0}
 .chip::before{content:"";width:3px;height:3px;border-radius:50%;background:currentColor}
 .case h2 .chips{font-size:initial}
 .case p{font-size:13.5px;color:var(--ink)}
@@ -140,6 +140,9 @@ html.explore .nav{visibility:hidden}
 .sketch svg{display:block;width:100%;height:auto;overflow:visible}
 .sketch figcaption{margin-top:6px;font:500 19px var(--hand);color:var(--ink-3);text-align:right}
 .hand{font-family:var(--hand)}
+.sk{position:relative;isolation:isolate;background:none!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border-radius:0!important}
+.sk>svg.bd{position:absolute;inset:0;width:100%;height:100%;z-index:-1;overflow:visible;pointer-events:none}
+.sk:hover{box-shadow:none!important}
 .st{position:relative;isolation:isolate}
 .st>svg.bd{position:absolute;inset:0;width:100%;height:100%;z-index:-1;overflow:visible;pointer-events:none}
 .st .ic{display:block;width:64px;height:56px;margin-bottom:auto;overflow:visible}
@@ -158,11 +161,11 @@ html.explore .nav{visibility:hidden}
 
 /* faq */
 .qa{max-width:820px;margin:56px auto 0;display:flex;flex-direction:column;gap:8px}
-.qa details{border-radius:14px;background:rgba(251,251,252,.86);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:var(--shadow)}
+.qa .qi{position:relative}.qa details{background:none}
 .qa summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:60px;padding:0 22px;cursor:pointer;font:500 17px var(--disp);letter-spacing:-.02em;color:var(--ink)}
 .qa summary::-webkit-details-marker{display:none}
-.qa summary i{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--bg);transition:transform .35s cubic-bezier(.2,.8,.2,1),background .3s}
-.qa details[open] summary i{transform:rotate(45deg);background:var(--cyan)}
+.qa summary i{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--bg);transition:transform .35s cubic-bezier(.2,.8,.2,1),background .3s}
+.qa details[open] summary i{transform:rotate(45deg)}
 .qa .ans{padding:0 22px 20px;font-size:13.5px;color:var(--ink-2);max-width:68ch}
 
 /* cta */
@@ -196,9 +199,9 @@ footer{padding:120px 0 28px}
 .ht{will-change:transform}
 .marq{padding:40px 0 10px;overflow:hidden;display:flex;flex-direction:column;gap:10px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
 .marq .ln{display:flex;gap:10px;width:max-content;will-change:transform}
-.marq .ln span{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;background:rgba(251,251,252,.8);box-shadow:var(--shadow);font:500 18px var(--disp);letter-spacing:-.02em;color:var(--ink);white-space:nowrap}
+.marq .ln span{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;background:rgba(251,251,252,.8);box-shadow:var(--shadow);font:600 24px var(--hand);letter-spacing:0;color:var(--ink);white-space:nowrap}
 .marq .ln span i{width:8px;height:8px;border-radius:50%;background:var(--c)}
-.marq-cap{text-align:center;font-size:12px;color:var(--ink-3);margin-top:8px}
+.marq-cap{text-align:center;font:500 19px var(--hand);color:var(--ink-3);margin-top:8px}
 @media (prefers-reduced-motion:reduce){.js .rv,.js .tile.rv{transform:none;filter:none;transition:opacity .3s}.w>span{transform:none;transition:none}}
 </style>
 </head>
@@ -424,7 +427,7 @@ const STEPS = [
  ['Recognise', 'The chip finds the learned fingerprint closest to this one. If none is close, it says so.'],
  ['Show', 'The screen shows the scent’s name, its smell words, and how sure it is.']];
 const NOTES = ['clean air, then sample', '14 numbers', 'closest match wins', 'name + smell words'];
-$('#steps').innerHTML = STEPS.map(([t, d], i) => `<article class="st rv" style="--d:${i * .07}s"><svg class="bd" aria-hidden="true"></svg><svg class="ic" viewBox="0 0 64 56" aria-hidden="true"></svg><span class="note">${String(i + 1).padStart(2, '0')} · ${NOTES[i]}</span><h3>${esc(t)}</h3><p>${esc(d)}</p></article>`).join('');
+$('#steps').innerHTML = STEPS.map(([t, d], i) => `<article class="st rv" style="--d:${i * .07}s"><svg class="ic" viewBox="0 0 64 56" aria-hidden="true"></svg><span class="note">${String(i + 1).padStart(2, '0')} · ${NOTES[i]}</span><h3>${esc(t)}</h3><p>${esc(d)}</p></article>`).join('');
 
 const FAQ = [
  ['What is OpenPOM?', 'An open-source version of the "Principal Odor Map", a model that learned from thousands of molecules how people describe their smell. POM-1 uses it to put words on the scents it learns.'],
@@ -433,7 +436,7 @@ const FAQ = [
  ['What can it recognise?', 'Only the scents you teach it, such as orange, coffee, vanilla or mint. It is a learning project, not a safety device: never use it to detect gas leaks, smoke or spoiled food.'],
  ['What do I need to build it?', 'A soldering iron, a 3D printer or a print service, a laptop, and a free Google Colab account for the one heavy step.'],
  ['Why three sensors?', 'One sensor alone confuses many smells. Three sensors that react differently give a richer fingerprint, so similar scents are easier to tell apart.']];
-$('#qa').innerHTML = FAQ.map(([q, a], i) => `<details class="rv" style="--d:${i * .04}s"${i === 0 ? ' open' : ''}><summary>${esc(q)}<i aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12"><path d="M6 1v10M1 6h10" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></i></summary><div class="ans">${esc(a)}</div></details>`).join('');
+$('#qa').innerHTML = FAQ.map(([q, a], i) => `<div class="qi rv" style="--d:${i * .04}s"><details${i === 0 ? ' open' : ''}><summary>${esc(q)}<i aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12"><path d="M6 1v10M1 6h10" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></i></summary><div class="ans">${esc(a)}</div></details></div>`).join('');
 
 const bought = PARTS.filter((p) => p.price != null).sort((a, b) => b.price - a.price);
 $('#bom').innerHTML = bought.map((p) => `<li><span>${esc(p.name)}</span><span>${money(p.price)}</span></li>`).join('') + `<li class="t"><span>Total, bought parts</span><span>${money(TOTAL)}</span></li>`;
@@ -568,17 +571,41 @@ const ICONS = [
  (rc, o) => [rc.linearPath([[4, 44], [16, 26], [28, 34], [40, 12], [58, 30]], o()), ...[16, 28, 40].map((x, k) => rc.circle(x, [26, 34, 12][k], 6, o({fill: AIR, fillStyle: 'solid', roughness: .5})))],
  (rc, o) => [rc.circle(14, 14, 10, o()), rc.circle(50, 16, 10, o()), rc.circle(30, 42, 12, o({fill: INK, fillStyle: 'solid'})), rc.line(30, 42, 50, 16, o({strokeWidth: 1})), rc.circle(30, 42, 30, o({stroke: AIR}))],
  (rc, o) => [rc.rectangle(4, 8, 54, 36, o()), rc.line(12, 20, 40, 20, o({strokeWidth: 2})), rc.line(12, 30, 30, 30, o({strokeWidth: 1}))]];
+const SK = [
+ ['.st, .once', {r: 1.1, fill: 'rgba(251,251,252,.9)'}],
+ ['.tile', {r: 1.2, fill: 'rgba(251,251,252,.9)'}],
+ ['.qa .qi', {r: 1, fill: 'rgba(251,251,252,.92)'}],
+ ['.cta', {r: 1, fill: 'rgba(251,251,252,.92)', sw: 1.4}],
+ ['.bom', {r: .8, fill: 'rgba(242,242,244,.9)', sw: 1}],
+ ['.marq .ln span', {r: 1.4, fill: 'rgba(251,251,252,.92)', sw: 1.1}],
+ ['.btn.ghost', {r: 1.2, sw: 1.2}],
+ ['.chip', {r: 1.3, sw: .9}],
+ ['.qa summary i', {shape: 'circle'}]];
+let skSeed = 1;
+function sketchOne(el, o) {
+  let bd = el.querySelector(':scope > svg.bd');
+  if (!bd) { bd = document.createElementNS(NS, 'svg'); bd.setAttribute('class', 'bd'); bd.setAttribute('aria-hidden', 'true'); el.insertBefore(bd, el.firstChild); el.classList.add('sk'); el._seed = skSeed++; }
+  const w = el.offsetWidth, h = el.offsetHeight; if (!w || !h) return;
+  const op = el.closest('details') && el.closest('details').open ? 'o' : ''; if (el._sz === w + 'x' + h + op) return; el._sz = w + 'x' + h + op;
+  bd.setAttribute('viewBox', `0 0 ${w} ${h}`); bd.innerHTML = '';
+  const rc = rough.svg(bd), base = {stroke: INK, strokeWidth: o.sw || 1.2, roughness: o.r || 1.1, bowing: 1.4, seed: el._seed};
+  if (o.shape === 'circle') {
+    const open = el.closest('details') && el.closest('details').open;
+    bd.appendChild(rc.circle(w / 2, h / 2, Math.min(w, h) - 2, Object.assign(base, {strokeWidth: 1.1, fill: open ? AIR : undefined, fillStyle: 'hachure', hachureGap: 3.5})));
+  } else {
+    bd.appendChild(rc.rectangle(2, 2, w - 4, h - 4, Object.assign(base, o.fill ? {fill: o.fill, fillStyle: 'solid'} : {})));
+  }
+}
+const skRO = window.ResizeObserver ? new ResizeObserver((ents) => ents.forEach((e) => { const el = e.target; if (el._skO) sketchOne(el, el._skO); })) : null;
 function buildCards() {
   if (!hasRough) return;
-  document.querySelectorAll('.st, .once').forEach((el, i) => {
-    const bd = el.querySelector('svg.bd') || el.insertAdjacentElement('afterbegin', Object.assign(document.createElementNS(NS, 'svg'), {})); bd.setAttribute('class', 'bd'); bd.setAttribute('aria-hidden', 'true');
-    const w = el.offsetWidth, h = el.offsetHeight; bd.setAttribute('viewBox', `0 0 ${w} ${h}`); bd.innerHTML = '';
-    const rc = rough.svg(bd);
-    bd.appendChild(rc.rectangle(3, 3, w - 6, h - 6, {stroke: INK, strokeWidth: 1.2, roughness: 1.1, bowing: 1.4, fill: 'rgba(251,251,252,.88)', fillStyle: 'solid', seed: 11 + i}));
+  SK.forEach(([sel, o]) => document.querySelectorAll(sel).forEach((el) => { if (!el._skO) { el._skO = o; if (skRO) skRO.observe(el); } el._sz = ''; sketchOne(el, o); }));
+  document.querySelectorAll('.st').forEach((el, i) => {
     const ic = el.querySelector('svg.ic');
     if (ic && !ic.childNodes.length) { const rc2 = rough.svg(ic); const o = (x) => Object.assign({stroke: INK, strokeWidth: 1.3, roughness: 1.2, seed: 3 + i}, x || {}); ICONS[i](rc2, o).forEach((n) => ic.appendChild(n)); }
   });
 }
+document.addEventListener('toggle', (e) => { const i = e.target.querySelector && e.target.querySelector('summary i'); if (i && i._skO) { i._sz = ''; sketchOne(i, i._skO); } }, true);
 function notate() {
   if (!window.RoughNotation) return;
   const u = $('.mark-u'), c = $('.mark-c');
@@ -594,13 +621,13 @@ if (document.fonts) document.fonts.ready.then(buildCards);
 const KEYS = [
  ['#top',     {e: .6, yaw: 0,   shift: 0,    dim: 1,   tags: 1, down: .2}],
  ['#built',   {e: 0,  yaw: 1.1, shift: .3,   dim: .85, tags: 0, down: 0}],
- ['.marq-wrap',{e: .5, yaw: 1.9, shift: 0,   dim: .7,  tags: 0, down: 0}],
- ['#how',     {e: 1,  yaw: 2.6, shift: 0,    dim: .9,  tags: 0, down: 0}],
+ ['.marq-wrap',{e: .5, yaw: 1.9, shift: .3,  dim: .5,  tags: 0, down: 0}],
+ ['#how',     {e: 1,  yaw: 2.6, shift: .32,  dim: .4,  tags: 0, down: 0}],
  ['.case',    {e: .35,yaw: 3.3, shift: -.3,  dim: .14, tags: 0, down: 0}],
  ['.steps',   {e: 0,  yaw: 4.0, shift: .28,  dim: .25,  tags: 0, down: 0}],
  ['#faq',     {e: .85,yaw: 4.9, shift: .34,  dim: .6,  tags: 0, down: 0}],
  ['#build',   {e: 0,  yaw: 5.9, shift: -.32, dim: .55, tags: 0, down: 0}],
- ['footer',   {e: 1,  yaw: 6.8, shift: 0,    dim: .8,  tags: 0, down: 0}]];
+ ['footer',   {e: 1,  yaw: 6.8, shift: .3,   dim: .35,  tags: 0, down: 0}]];
 let anchors = [];
 const docTop = (el) => { let y = 0; while (el) { y += el.offsetTop; el = el.offsetParent; } return y; };
 function measure() { anchors = KEYS.map(([sel, v], i) => ({y: i === 0 ? 0 : Math.max(0, docTop($(sel)) - innerHeight * .55), v})); }

@@ -34,7 +34,7 @@ const STEPS = [
  ['Recognise', 'The chip finds the learned fingerprint closest to this one. If none is close, it says so.'],
  ['Show', 'The screen shows the scent’s name, its smell words, and how sure it is.']];
 const NOTES = ['clean air, then sample', '14 numbers', 'closest match wins', 'name + smell words'];
-$('#steps').innerHTML = STEPS.map(([t, d], i) => `<article class="st rv" style="--d:${i * .07}s"><svg class="bd" aria-hidden="true"></svg><svg class="ic" viewBox="0 0 64 56" aria-hidden="true"></svg><span class="note">${String(i + 1).padStart(2, '0')} · ${NOTES[i]}</span><h3>${esc(t)}</h3><p>${esc(d)}</p></article>`).join('');
+$('#steps').innerHTML = STEPS.map(([t, d], i) => `<article class="st rv" style="--d:${i * .07}s"><svg class="ic" viewBox="0 0 64 56" aria-hidden="true"></svg><span class="note">${String(i + 1).padStart(2, '0')} · ${NOTES[i]}</span><h3>${esc(t)}</h3><p>${esc(d)}</p></article>`).join('');
 
 const FAQ = [
  ['What is OpenPOM?', 'An open-source version of the "Principal Odor Map", a model that learned from thousands of molecules how people describe their smell. POM-1 uses it to put words on the scents it learns.'],
@@ -43,7 +43,7 @@ const FAQ = [
  ['What can it recognise?', 'Only the scents you teach it, such as orange, coffee, vanilla or mint. It is a learning project, not a safety device: never use it to detect gas leaks, smoke or spoiled food.'],
  ['What do I need to build it?', 'A soldering iron, a 3D printer or a print service, a laptop, and a free Google Colab account for the one heavy step.'],
  ['Why three sensors?', 'One sensor alone confuses many smells. Three sensors that react differently give a richer fingerprint, so similar scents are easier to tell apart.']];
-$('#qa').innerHTML = FAQ.map(([q, a], i) => `<details class="rv" style="--d:${i * .04}s"${i === 0 ? ' open' : ''}><summary>${esc(q)}<i aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12"><path d="M6 1v10M1 6h10" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></i></summary><div class="ans">${esc(a)}</div></details>`).join('');
+$('#qa').innerHTML = FAQ.map(([q, a], i) => `<div class="qi rv" style="--d:${i * .04}s"><details${i === 0 ? ' open' : ''}><summary>${esc(q)}<i aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12"><path d="M6 1v10M1 6h10" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></i></summary><div class="ans">${esc(a)}</div></details></div>`).join('');
 
 const bought = PARTS.filter((p) => p.price != null).sort((a, b) => b.price - a.price);
 $('#bom').innerHTML = bought.map((p) => `<li><span>${esc(p.name)}</span><span>${money(p.price)}</span></li>`).join('') + `<li class="t"><span>Total, bought parts</span><span>${money(TOTAL)}</span></li>`;
@@ -178,17 +178,41 @@ const ICONS = [
  (rc, o) => [rc.linearPath([[4, 44], [16, 26], [28, 34], [40, 12], [58, 30]], o()), ...[16, 28, 40].map((x, k) => rc.circle(x, [26, 34, 12][k], 6, o({fill: AIR, fillStyle: 'solid', roughness: .5})))],
  (rc, o) => [rc.circle(14, 14, 10, o()), rc.circle(50, 16, 10, o()), rc.circle(30, 42, 12, o({fill: INK, fillStyle: 'solid'})), rc.line(30, 42, 50, 16, o({strokeWidth: 1})), rc.circle(30, 42, 30, o({stroke: AIR}))],
  (rc, o) => [rc.rectangle(4, 8, 54, 36, o()), rc.line(12, 20, 40, 20, o({strokeWidth: 2})), rc.line(12, 30, 30, 30, o({strokeWidth: 1}))]];
+const SK = [
+ ['.st, .once', {r: 1.1, fill: 'rgba(251,251,252,.9)'}],
+ ['.tile', {r: 1.2, fill: 'rgba(251,251,252,.9)'}],
+ ['.qa .qi', {r: 1, fill: 'rgba(251,251,252,.92)'}],
+ ['.cta', {r: 1, fill: 'rgba(251,251,252,.92)', sw: 1.4}],
+ ['.bom', {r: .8, fill: 'rgba(242,242,244,.9)', sw: 1}],
+ ['.marq .ln span', {r: 1.4, fill: 'rgba(251,251,252,.92)', sw: 1.1}],
+ ['.btn.ghost', {r: 1.2, sw: 1.2}],
+ ['.chip', {r: 1.3, sw: .9}],
+ ['.qa summary i', {shape: 'circle'}]];
+let skSeed = 1;
+function sketchOne(el, o) {
+  let bd = el.querySelector(':scope > svg.bd');
+  if (!bd) { bd = document.createElementNS(NS, 'svg'); bd.setAttribute('class', 'bd'); bd.setAttribute('aria-hidden', 'true'); el.insertBefore(bd, el.firstChild); el.classList.add('sk'); el._seed = skSeed++; }
+  const w = el.offsetWidth, h = el.offsetHeight; if (!w || !h) return;
+  const op = el.closest('details') && el.closest('details').open ? 'o' : ''; if (el._sz === w + 'x' + h + op) return; el._sz = w + 'x' + h + op;
+  bd.setAttribute('viewBox', `0 0 ${w} ${h}`); bd.innerHTML = '';
+  const rc = rough.svg(bd), base = {stroke: INK, strokeWidth: o.sw || 1.2, roughness: o.r || 1.1, bowing: 1.4, seed: el._seed};
+  if (o.shape === 'circle') {
+    const open = el.closest('details') && el.closest('details').open;
+    bd.appendChild(rc.circle(w / 2, h / 2, Math.min(w, h) - 2, Object.assign(base, {strokeWidth: 1.1, fill: open ? AIR : undefined, fillStyle: 'hachure', hachureGap: 3.5})));
+  } else {
+    bd.appendChild(rc.rectangle(2, 2, w - 4, h - 4, Object.assign(base, o.fill ? {fill: o.fill, fillStyle: 'solid'} : {})));
+  }
+}
+const skRO = window.ResizeObserver ? new ResizeObserver((ents) => ents.forEach((e) => { const el = e.target; if (el._skO) sketchOne(el, el._skO); })) : null;
 function buildCards() {
   if (!hasRough) return;
-  document.querySelectorAll('.st, .once').forEach((el, i) => {
-    const bd = el.querySelector('svg.bd') || el.insertAdjacentElement('afterbegin', Object.assign(document.createElementNS(NS, 'svg'), {})); bd.setAttribute('class', 'bd'); bd.setAttribute('aria-hidden', 'true');
-    const w = el.offsetWidth, h = el.offsetHeight; bd.setAttribute('viewBox', `0 0 ${w} ${h}`); bd.innerHTML = '';
-    const rc = rough.svg(bd);
-    bd.appendChild(rc.rectangle(3, 3, w - 6, h - 6, {stroke: INK, strokeWidth: 1.2, roughness: 1.1, bowing: 1.4, fill: 'rgba(251,251,252,.88)', fillStyle: 'solid', seed: 11 + i}));
+  SK.forEach(([sel, o]) => document.querySelectorAll(sel).forEach((el) => { if (!el._skO) { el._skO = o; if (skRO) skRO.observe(el); } el._sz = ''; sketchOne(el, o); }));
+  document.querySelectorAll('.st').forEach((el, i) => {
     const ic = el.querySelector('svg.ic');
     if (ic && !ic.childNodes.length) { const rc2 = rough.svg(ic); const o = (x) => Object.assign({stroke: INK, strokeWidth: 1.3, roughness: 1.2, seed: 3 + i}, x || {}); ICONS[i](rc2, o).forEach((n) => ic.appendChild(n)); }
   });
 }
+document.addEventListener('toggle', (e) => { const i = e.target.querySelector && e.target.querySelector('summary i'); if (i && i._skO) { i._sz = ''; sketchOne(i, i._skO); } }, true);
 function notate() {
   if (!window.RoughNotation) return;
   const u = $('.mark-u'), c = $('.mark-c');
@@ -204,13 +228,13 @@ if (document.fonts) document.fonts.ready.then(buildCards);
 const KEYS = [
  ['#top',     {e: .6, yaw: 0,   shift: 0,    dim: 1,   tags: 1, down: .2}],
  ['#built',   {e: 0,  yaw: 1.1, shift: .3,   dim: .85, tags: 0, down: 0}],
- ['.marq-wrap',{e: .5, yaw: 1.9, shift: 0,   dim: .7,  tags: 0, down: 0}],
- ['#how',     {e: 1,  yaw: 2.6, shift: 0,    dim: .9,  tags: 0, down: 0}],
+ ['.marq-wrap',{e: .5, yaw: 1.9, shift: .3,  dim: .5,  tags: 0, down: 0}],
+ ['#how',     {e: 1,  yaw: 2.6, shift: .32,  dim: .4,  tags: 0, down: 0}],
  ['.case',    {e: .35,yaw: 3.3, shift: -.3,  dim: .14, tags: 0, down: 0}],
  ['.steps',   {e: 0,  yaw: 4.0, shift: .28,  dim: .25,  tags: 0, down: 0}],
  ['#faq',     {e: .85,yaw: 4.9, shift: .34,  dim: .6,  tags: 0, down: 0}],
  ['#build',   {e: 0,  yaw: 5.9, shift: -.32, dim: .55, tags: 0, down: 0}],
- ['footer',   {e: 1,  yaw: 6.8, shift: 0,    dim: .8,  tags: 0, down: 0}]];
+ ['footer',   {e: 1,  yaw: 6.8, shift: .3,   dim: .35,  tags: 0, down: 0}]];
 let anchors = [];
 const docTop = (el) => { let y = 0; while (el) { y += el.offsetTop; el = el.offsetParent; } return y; };
 function measure() { anchors = KEYS.map(([sel, v], i) => ({y: i === 0 ? 0 : Math.max(0, docTop($(sel)) - innerHeight * .55), v})); }
