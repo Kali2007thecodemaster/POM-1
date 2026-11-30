@@ -30,7 +30,7 @@ function build3D() {
   scene.add(key);
   const rim = new THREE.DirectionalLight(0xd6deff, 0.55); rim.position.set(-300, 220, -260); scene.add(rim);
   const ground = new THREE.Mesh(new THREE.PlaneGeometry(1600, 1600), new THREE.ShadowMaterial({opacity:0.12}));
-  ground.rotation.x = -Math.PI / 2; ground.position.y = -1.6; ground.receiveShadow = true; scene.add(ground);
+  ground.rotation.x = -Math.PI / 2; ground.position.y = -5.1; ground.receiveShadow = true; scene.add(ground);
 
   /* ---- procedural textures, drawn in millimetres ---- */
   let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
@@ -107,16 +107,17 @@ function build3D() {
     ['GND','VCC','SCL','SDA'].forEach((s, k) => { const px = 13.89 + k * 2.54; pad(x, px, 31.5, .75, k === 0); silk(x, s, px, 29.3, .6); });
     hole(x, 1.9, 1.9); hole(x, 33.5, 1.9); hole(x, 1.9, 31.6); hole(x, 33.5, 31.6);
   });
-  T.perf = ctex(104, 70, (x, w, h) => {
+  T.perf = ctex(104, 88, (x, w, h) => {
     x.fillStyle = '#2d6a45'; x.fillRect(0, 0, w, h);
-    for (let i = 0; i < 40; i++) for (let j = 0; j < 27; j++) { const cx = 2.27 + i * 2.54, cy = 1.97 + j * 2.54;
+    for (let i = 0; i < 40; i++) for (let j = 0; j < 34; j++) { const cx = 2.27 + i * 2.54, cy = 1.68 + j * 2.54;
       x.fillStyle = '#c9cdd1'; x.beginPath(); x.arc(cx, cy, .82, 0, 7); x.fill(); x.fillStyle = '#16301f'; x.beginPath(); x.arc(cx, cy, .42, 0, 7); x.fill(); }
     font(x, 2.4, 600, '"Segoe Print", "Comic Sans MS", cursive'); x.fillStyle = '#f4f2ea'; x.textAlign = 'center';
-    x.fillText('J2 MQ-3', 28, 64.5); x.fillText('J3 MQ-135', 76, 64.5); x.fillText('J4 FAN', 96, 64.5);
+    x.fillText('J2 MQ-3', 28, 82.5); x.fillText('J3 MQ-135', 76, 82.5); x.fillText('J4 FAN', 96, 82.5);
   }, 12);
-  T.perfBot = ctex(104, 70, (x, w, h) => {
+  T.perfBot = ctex(104, 88, (x, w, h) => {
     x.fillStyle = '#2d6a45'; x.fillRect(0, 0, w, h);
-    for (let i = 0; i < 40; i++) for (let j = 0; j < 27; j++) { x.fillStyle = '#c9cdd1'; x.beginPath(); x.arc(2.27 + i * 2.54, 1.97 + j * 2.54, .82, 0, 7); x.fill(); }
+    for (let i = 0; i < 40; i++) for (let j = 0; j < 34; j++) { x.fillStyle = '#c9cdd1'; x.beginPath(); x.arc(2.27 + i * 2.54, 1.68 + j * 2.54, .82, 0, 7); x.fill(); }
+    x.translate(0, 18);
     x.strokeStyle = '#d8dbde'; x.lineWidth = 1.1; x.lineCap = 'round';
     [[20,24,20,45],[60,24,60,45],[20,45,60,45],[12,58,48,58],[56,58,92,58],[12,58,12,40],[92,58,92,30],[30,10,30,24],[78,10,78,24],[30,10,78,10]].forEach(([a, b, c2, d]) => { x.beginPath(); x.moveTo(a, b); x.lineTo(c2, d); x.stroke(); });
   }, 12);
@@ -243,9 +244,9 @@ function build3D() {
     [[-46,-46],[46,-46],[-46,46],[46,46]].forEach(([fx, fz]) => { cyl(g, 6, 1.6, M.rubber, fx, -.8, fz, 32, 5.6); });
     [[-54,-54],[54,-54],[-54,54],[54,54]].forEach(([sx, sz]) => cyl(g, 2.3, 4.2, M.hole, sx, 2, sz, 20)); }
 
-  /* ===== Fan: NMB 03010SS-05M-AA-00 at x=40 ===== */
+  /* ===== Fan: NMB 03010SS-05M-AA-00 at x=36 ===== */
   let rotor;
-  { const g = G.fan, y = 9, x = 40;
+  { const g = G.fan, y = 9, x = 36;
     box(g, 30, 10, 3, M.plastic, x, y, 13.5, .8); box(g, 30, 10, 3, M.plastic, x, y, -13.5, .8);
     box(g, 3, 10, 24, M.plastic, x + 13.5, y, 0, .8); box(g, 3, 10, 24, M.plastic, x - 13.5, y, 0, .8);
     [[12,12],[-12,12],[12,-12],[-12,-12]].forEach(([a, b]) => { box(g, 6, 10, 6, M.plastic, x + a, y, b, 1); cyl(g, 1.6, 10.1, M.hole, x + a, y, b, 16); });
@@ -309,7 +310,7 @@ function build3D() {
 
   /* ===== Carrier board (perfboard) with headers, dividers and fan switch ===== */
   { const g = G.deck, top = 40.6;
-    board(g, 104, 1.6, 70, 0, 39.8, 0, T.perf, M.maskG, M.fr4, T.perfBot);
+    board(g, 104, 1.6, 88, 0, 39.8, 9, T.perf, M.maskG, M.fr4, T.perfBot);
     femaleHeader(g, 22, 24, top, 11.4, true); femaleHeader(g, 22, 24, top, -11.4, true);
     femaleHeader(g, 10, -34.4, top, 10, false);
     cyl(g, 1.6, 8.5, M.nylon, -49.5, top + 4.25, 10, 16);
@@ -331,8 +332,8 @@ function build3D() {
       box(g, w - .6, 4.6, 5, M.nylon, x, top + 3.3, -27.9, .3);
       pinsUp(g, Array.from({length: n}, (_, k) => [x - (n - 1) * 1.25 + k * 2.5, -22.5]), top - 1.6, 1.6);
     });
-    [[-48,-31],[48,-31],[-48,31],[48,31]].forEach(([a, b]) => screw(g, a, top, b));
-    [[-42,30],[-28.5,-6],[-24,-33.4],[24,-33.4]].forEach(([a, b]) => { cyl(g, 2.2, 1.9, M.rubber, a, 39.8, b, 20); cyl(g, 1.2, 1.95, M.hole, a, 39.8, b, 16); }); }
+    [[-47,-29],[47,-29],[-47,29],[47,29]].forEach(([a, b]) => screw(g, a, top, b));
+    [[-42,30,3.4],[-28.5,-6,3.4],[-33,-27,2.4],[33,-27,2.4]].forEach(([a, b, r]) => { cyl(g, r, 1.9, M.rubber, a, 39.8, b, 20); cyl(g, r - 1, 1.95, M.hole, a, 39.8, b, 16); }); }
 
   /* ===== ESP32-S3-DevKitC-1 on the female headers ===== */
   { const g = G.esp32, x = 24, L = 62.74, py = 49.9, sy = 50.7;
@@ -379,6 +380,23 @@ function build3D() {
   /* ===== Lid: transmissive smoked acrylic + printed black mask ===== */
   { const g = G.lid; const m = box(g, 120, 3, 120, M.glass, 0, 59.5, 0, 2.5); m.castShadow = false;
     const mk = add(g, new THREE.PlaneGeometry(119, 119), M.lidMask, 0, 57.95, 0); mk.rotation.x = -Math.PI / 2; mk.castShadow = false; }
+
+  /* ===== Printed parts: meshes from the CadQuery model (cad/pom1_cad.py) ===== */
+  if (typeof CAD !== 'undefined') {
+    const dec = (b64, T) => { const s = atob(b64), u = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) u[i] = s.charCodeAt(i); return new T(u.buffer); };
+    const cadGeo = (d) => { const qv = dec(d.p, Int16Array), p = new Float32Array(qv.length); for (let i = 0; i < qv.length; i++) p[i] = qv[i] / CAD_S;
+      const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(p, 3));
+      g.setIndex(new THREE.BufferAttribute(dec(d.i, d.w === 32 ? Uint32Array : Uint16Array), 1));
+      const uv = new Float32Array(p.length / 3 * 2); for (let i = 0, j = 0; i < p.length; i += 3, j += 2) { uv[j] = (p[i] + p[i + 2]) / 120; uv[j + 1] = p[i + 1] / 54; }
+      g.setAttribute('uv', new THREE.BufferAttribute(uv, 2)); g.computeVertexNormals(); return g; };
+    [['base', M.petgD], ['chamber', M.petg], ['housing', M.petg], ['lid', M.petgD]].forEach(([id, mat]) => {
+      const g = G[id]; for (let i = g.children.length - 1; i >= 0; i--) g.remove(g.children[i]);
+      const m = add(g, cadGeo(CAD[id]), mat, 0, 0, 0); m.castShadow = true; m.receiveShadow = true; });
+    [[-46,-46],[46,-46],[-46,46],[46,46]].forEach(([fx, fz]) => cyl(G.base, 6.35, 5.1, M.rubber, fx, -2.55, fz, 32));
+    box(G.chamber, 104, 1.3, 2.6, M.foam, 0, 37.65, 33, .4); box(G.chamber, 104, 1.3, 2.6, M.foam, 0, 37.65, -33, .4);
+    box(G.chamber, 2.6, 1.3, 64, M.foam, 51, 37.65, 0, .4); box(G.chamber, 2.6, 1.3, 64, M.foam, -51, 37.65, 0, .4);
+    const win = box(G.lid, 40, 2, 26, M.glass, 0, 59, 27.5, .3); win.castShadow = false;
+  }
 
   /* ---- labels ---- */
   /* ---- line-art mode: white edges drawn over black occluders ---- */
@@ -480,8 +498,8 @@ function build3D() {
   pts.visible = false; pts.renderOrder = 5; scene.add(pts);
   function flowPoint(q, sd, out) {
     const rr = sd.r * 11, ax = Math.cos(sd.a) * rr, az = Math.sin(sd.a) * rr;
-    if (q < .22) { const k = q / .22; out.set(40 + ax * (1 - .5 * k), -34 + 50 * k, az * (1 - .5 * k)); }
-    else if (q < .32) { const k = (q - .22) / .1; out.set(40 + ax * .5 - 4 * k, 16 + 8 * k, az * .5 * (1 - k) + sd.z * 40 * k); }
+    if (q < .22) { const k = q / .22; out.set(36 + ax * (1 - .5 * k), -34 + 50 * k, az * (1 - .5 * k)); }
+    else if (q < .32) { const k = (q - .22) / .1; out.set(36 + ax * .5 - 4 * k, 16 + 8 * k, az * .5 * (1 - k) + sd.z * 40 * k); }
     else if (q < .84) { const k = (q - .32) / .52; out.set(36 - 88 * k, 24 + 5 * Math.sin(k * 9 + sd.a), sd.z * 40 * (1 - .4 * k)); }
     else { const k = (q - .84) / .16; out.set(-52 - 50 * k, 27 + 3 * k + sd.z * 6, sd.z * 24); }
   }

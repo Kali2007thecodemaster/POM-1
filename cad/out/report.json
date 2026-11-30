@@ -1,0 +1,266 @@
+{
+ "base": {
+  "orientation": "as modelled, bottom face on the bed",
+  "size_mm": [
+   120.0,
+   120.0,
+   15.0
+  ],
+  "fits_220_bed": true,
+  "overhang_area_mm2_beyond_45deg": 0.0,
+  "bridges": 0,
+  "longest_bridge_span_mm": 0.0,
+  "bridge_list_span_len_z": [],
+  "wall_min_mm": 0.99,
+  "wall_p1_mm": 1.19,
+  "thin_spots_under_1mm": [
+   [
+    28.1,
+    1.4,
+    2.4
+   ],
+   [
+    41.8,
+    9.9,
+    3.2
+   ],
+   [
+    47.9,
+    2.4,
+    0.9
+   ],
+   [
+    34.7,
+    10.0,
+    3.2
+   ],
+   [
+    31.1,
+    3.8,
+    0.1
+   ],
+   [
+    48.4,
+    1.5,
+    2.9
+   ]
+  ],
+  "volume_cm3_solid": 58.3,
+  "mass_g_printed": 31.3,
+  "mass_g_if_100pct": 74.0,
+  "filament_m": 10.25
+ },
+ "chamber": {
+  "orientation": "floor on the bed",
+  "size_mm": [
+   104.0,
+   68.0,
+   22.0
+  ],
+  "fits_220_bed": true,
+  "overhang_area_mm2_beyond_45deg": 0.0,
+  "bridges": 4,
+  "longest_bridge_span_mm": 2.0,
+  "bridge_list_span_len_z": [
+   [
+    2.0,
+    7.0,
+    18.6
+   ],
+   [
+    2.0,
+    7.0,
+    18.6
+   ],
+   [
+    2.0,
+    7.0,
+    18.6
+   ],
+   [
+    2.0,
+    7.0,
+    18.6
+   ]
+  ],
+  "wall_min_mm": 0.99,
+  "wall_p1_mm": 1.59,
+  "thin_spots_under_1mm": [
+   [
+    -31.7,
+    18.7,
+    0.0
+   ],
+   [
+    15.6,
+    18.6,
+    1.0
+   ],
+   [
+    -6.4,
+    -11.4,
+    0.0
+   ]
+  ],
+  "volume_cm3_solid": 26.5,
+  "mass_g_printed": 28.8,
+  "mass_g_if_100pct": 33.6,
+  "filament_m": 9.43
+ },
+ "housing": {
+  "orientation": "open bottom edge on the bed",
+  "size_mm": [
+   120.0,
+   120.0,
+   54.0
+  ],
+  "fits_220_bed": true,
+  "overhang_area_mm2_beyond_45deg": 6.9,
+  "bridges": 30,
+  "longest_bridge_span_mm": 4.1,
+  "bridge_list_span_len_z": [
+   [
+    4.1,
+    4.1,
+    6.5
+   ],
+   [
+    4.1,
+    4.1,
+    6.5
+   ],
+   [
+    4.1,
+    4.1,
+    6.5
+   ],
+   [
+    4.1,
+    4.1,
+    6.5
+   ],
+   [
+    2.5,
+    10.4,
+    40.2
+   ],
+   [
+    2.5,
+    10.4,
+    40.2
+   ],
+   [
+    2.5,
+    10.4,
+    40.2
+   ],
+   [
+    2.5,
+    10.4,
+    40.2
+   ]
+  ],
+  "wall_min_mm": 1.94,
+  "wall_p1_mm": 2.49,
+  "thin_spots_under_1mm": [],
+  "volume_cm3_solid": 61.3,
+  "mass_g_printed": 73.4,
+  "mass_g_if_100pct": 77.8,
+  "filament_m": 24.01
+ },
+ "lid": {
+  "orientation": "top face down on the bed, snap hooks pointing up",
+  "size_mm": [
+   120.0,
+   120.0,
+   20.2
+  ],
+  "fits_220_bed": true,
+  "overhang_area_mm2_beyond_45deg": 0.0,
+  "bridges": 0,
+  "longest_bridge_span_mm": 0.0,
+  "bridge_list_span_len_z": [],
+  "wall_min_mm": 1.19,
+  "wall_p1_mm": 1.19,
+  "thin_spots_under_1mm": [],
+  "volume_cm3_solid": 44.1,
+  "mass_g_printed": 26.1,
+  "mass_g_if_100pct": 56.0,
+  "filament_m": 8.54
+ },
+ "assembly": {
+  "total_mass_g": 257.0,
+  "printed_mass_g": 160.0,
+  "electronics_mass_g_estimate": 97.0,
+  "cg_site_xyz_mm": [
+   2.2,
+   30.7,
+   1.3
+  ],
+  "cg_height_above_table_mm": 35.8,
+  "tip_over_tilt_deg": 52.1,
+  "usb_side_pull_to_tip_N": 1.92,
+  "usb_side_pull_to_slide_N": 1.51
+ },
+ "snap_hooks": {
+  "count": 4,
+  "length_mm": 14.0,
+  "thickness_mm": 1.4,
+  "width_mm": 8.0,
+  "deflection_mm": 0.75,
+  "peak_strain_pct": 0.8,
+  "strain_limit_pct_assumed": 1.2,
+  "deflection_force_N_each": 3.0,
+  "insert_force_N_total": 15.3,
+  "pull_off_force_N_total": 28.0,
+  "note": "hooks are printed vertically, so bending loads the layer bond; strain kept under the assumed 1.2 % interlayer limit"
+ },
+ "lid_press": {
+  "press_N": 20.0,
+  "centre_deflection_mm": 0.48,
+  "gap_to_oled_glass_mm": 1.17,
+  "press_to_touch_oled_N": 49.0,
+  "note": "window and pocket sit 27.5 mm off-centre; plate-with-hole stiffness loss ignored"
+ },
+ "air_and_heat": {
+  "areas_mm2": {
+   "base_intake_grille": 336.0,
+   "chamber_inlet": 531.0,
+   "chamber_outlets": 392,
+   "housing_exhaust": 1530.0
+  },
+  "chamber_volume_cm3": 131.0,
+  "fan_free_air_L_s": 1.51,
+  "effective_flow_L_s_assumed": [
+   0.45,
+   0.91
+  ],
+  "chamber_flush_time_99pct_s": [
+   0.7,
+   1.3
+  ],
+  "air_temp_rise_fan_on_K": [
+   1.9,
+   3.8
+  ],
+  "inside_rise_fan_off_K": 9.0,
+  "note": "fan off, heat leaves by natural convection (h ~ 6 W/m2K assumed). PETG softens near 70-80 C, so this is far from a limit, but the BME688 temperature/humidity will read high."
+ },
+ "interference": "none",
+ "clearances_mm": {
+  "MQ-135 cap top to carrier underside": 1.8,
+  "OLED glass to lid underside": 1.17,
+  "fan top to chamber floor (foam ring)": 1.0,
+  "hook outer face to wall": 0.15,
+  "USB-C plug to cut-out, each side": 0.62,
+  "carrier front edge to front hook at full deflection": 2.2,
+  "fan cable channel, chamber to housing wall": 5.5
+ },
+ "cable_bends": {
+  "MQ pins -> carrier pass-through (8 mm offset, 10 mm rise), radius mm": 5.1,
+  "fan lead over carrier edge, radius mm (3 mm fillet on the corner)": 3.0,
+  "26 AWG hook-up wire, 1.3 mm OD: static minimum ~ 3 x OD": 3.9,
+  "OLED and lid": "OLED stays on the carrier, so opening the lid moves no cable",
+  "MQ harness pass-through": "holes at (+-33, -27), inside the chamber and clear of the J2/J3 plugs"
+ }
+}

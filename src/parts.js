@@ -1,15 +1,15 @@
 const PARTS = [
- {id:'lid',name:'Smoked glass lid',mpn:'Custom · 3 mm smoked cast acrylic, laser-cut',kind:'printed',off:430,
-  role:'Seals the top. A printed black mask frames the screen, so the OLED seems to float in dark glass when it lights up.',
-  specs:[['Size','120 × 120 × 3 mm'],['Mask','Black border, 12 mm'],['Fixing','Press-fit into the housing lip']]},
+ {id:'lid',name:'Snap lid',mpn:'Custom · PETG, printed face-down, no supports',kind:'printed',off:430,
+  role:'Clicks on with four flexing hooks, so you can open it without tools. A small acrylic window shows the OLED, which stays on the carrier, so no cable moves when the lid comes off.',
+  specs:[['Size','120 × 120 × 3.2 mm'],['Hooks','4 × 14 mm long, 1.4 mm thick: 0.8 % peak strain'],['Force','about 15 N to close, 28 N to pull off'],['Window','32 × 18 mm, 40 × 26 × 2 mm acrylic from inside']]},
  {id:'oled',name:'OLED display',mpn:'CANADUINO 26295 · SH1106 128×64 I²C',price:9.99,off:370,
   src:'https://www.digikey.com/en/products/detail/canaduino/26295/16822118',srcName:'DigiKey',
   role:'Shows the predicted class, its key odorant and the top OpenPOM descriptors after each sniff. Fed by the last link of the I²C chain.',
   specs:[['Panel','1.3″ monochrome white OLED, 128 × 64'],['Controller','SH1106'],['Viewing area','30 × 16 mm'],['Module','≈ 35.4 × 33.5 × 2.6 mm'],['Bus','I²C 0x3C · pins GND, VCC, SCL, SDA'],['Mount','4 × M2.5 brass standoffs, 13.6 mm']],
   cheap:'5/10-packs on eBay ($22.98) work out to about $2.30–4.60 a screen.'},
  {id:'housing',name:'Housing',mpn:'Custom · PETG, 3D printed at 0.2 mm layers',kind:'printed',off:305,
-  role:'The graphite shell. The side vents are the only exit, so every sniff follows the same path over the sensors.',
-  specs:[['Outer','120 × 120 × 54 mm'],['Wall','2.5 mm'],['Openings','Front grille, 5 exhaust slots, USB-C port']]},
+  role:'The shell, printed open-side down with no supports. Its vents are the only exit, so every sniff follows the same path over the sensors.',
+  specs:[['Outer','120 × 120 × 54 mm'],['Wall','2.5 mm'],['Fixing','4 × M3 heat-set inserts, screws from below'],['Openings','16 front + 5 side vents, USB-C port, 4 snap windows']]},
  {id:'esp32',name:'ESP32-S3-DevKitC-1',mpn:'Espressif ESP32-S3-DevKitC-1-N8R8',price:15.00,off:245,
   src:'https://hackster.io/products/buy/112480',srcName:'Hackster store',
   role:'The brain. Times the fan, runs the BME688 heater profile through Bosch’s open BME68x driver, builds the feature vector, classifies it against the centroids in model.h, and drives the OLED.',
@@ -40,14 +40,14 @@ const PARTS = [
   cheap:'Bare element C$1.99 at Universal-Solder (Canada).', cheapSrc:'https://www.universal-solder.ca/product/mq-135-air-quality-sensor/'},
  {id:'chamber',name:'Sensor chamber',mpn:'Custom · PETG, printed',kind:'printed',off:84,
   role:'A sealed bay that holds the sample at a steady concentration. The inlet sits above the fan and the outlet faces the vents, so air sweeps MQ-135 → BME688 → MQ-3.',
-  specs:[['Inside','100 × 64 × 20 mm'],['Inlet','Ø 26 mm over the fan'],['Seal','Foam gasket under the carrier']]},
+  specs:[['Inside','100 × 64 × 20.4 mm (131 cm³)'],['Inlet','Ø 26 mm over the fan'],['Outlet','4 slots, 7 × 14 mm, opposite the inlet'],['Fixing','4 × M3 × 30 through carrier and chamber into the base'],['Seal','Foam gasket under the carrier']]},
  {id:'fan',name:'3010 blower fan',mpn:'NMB 03010SS-05M-AA-00',price:4.84,off:42,
   src:'https://electronicspecifier.com/product-centre/distributors/digi-key/part/5e346c428e09902fb32017a7',srcName:'DigiKey via Electronic Specifier',
   role:'Pulls the sample’s headspace up through the base intake and over the sensors on demand, then flushes with clean air. The AO3400 on the carrier switches it.',
   specs:[['Frame','30 × 30 × 10 mm'],['Supply','5 V, 140 mA, 0.7 W'],['Airflow','3.2 CFM (0.091 m³/min)'],['Noise','23 dBA'],['Bearing','Ball']]},
  {id:'base',name:'Base',mpn:'Custom · PETG, printed',kind:'printed',off:0,
-  role:'Intake grille under the fan, four silicone feet and the screws that hold the housing. The sample jar sits under the intake.',
-  specs:[['Size','120 × 120 × 4 mm'],['Intake','19-hole grille, Ø 26 mm field'],['Feet','4 × Ø 12 mm silicone']]}
+  role:'Intake grille under the fan, fan locators, the posts that carry the chamber, and four silicone feet. The sample jar sits under the intake.',
+  specs:[['Size','120 × 120 × 4 mm plate'],['Intake','37 holes Ø 3.4 mm (336 mm²)'],['Posts','4 × Ø 8 mm with M3 heat-set inserts'],['Feet','4 × Ø 12.7 × 5.1 mm silicone']]}
 ];
 const BYID = Object.fromEntries(PARTS.map((p) => [p.id, p]));
 const ORDER = ['base','fan','chamber','mq135','bme','mq3','deck','ads','esp32','housing','oled','lid'];

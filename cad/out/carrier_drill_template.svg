@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128mm" height="126mm" viewBox="0 0 128 126" font-family="Helvetica, Arial, sans-serif">
+<rect x="12" y="12" width="104" height="88" rx="1" fill="none" stroke="#000" stroke-width="0.3"/>
+<text x="12" y="8" font-size="3.2">POM-1 carrier drill template · 104 × 88 mm · print at 100 % · view from top, front edge down</text>
+<rect x="56.63" y="34.30" width="62.74" height="25.4" fill="none" stroke="#888" stroke-width="0.2" stroke-dasharray="1 0.8"/>
+<text x="57.43" y="36.90" font-size="1.9" fill="#777">ESP32-S3-DevKitC-1 (female headers)</text>
+<rect x="13.10" y="44.30" width="17.8" height="25.4" fill="none" stroke="#888" stroke-width="0.2" stroke-dasharray="1 0.8"/>
+<text x="13.90" y="46.90" font-size="1.9" fill="#777">ADS1115</text>
+<rect x="46.30" y="60.25" width="35.4" height="33.5" fill="none" stroke="#888" stroke-width="0.2" stroke-dasharray="1 0.8"/>
+<text x="47.10" y="62.85" font-size="1.9" fill="#777">OLED on 13.6 mm standoffs</text>
+<rect x="14.00" y="15.00" width="100" height="64" fill="none" stroke="#888" stroke-width="0.2" stroke-dasharray="1 0.8"/>
+<text x="14.80" y="17.60" font-size="1.9" fill="#777">chamber inside (gasket on the rim)</text>
+<rect x="35.05" y="19.12" width="9.9" height="5.75" fill="none" stroke="#888" stroke-width="0.2" stroke-dasharray="1 0.8"/>
+<text x="35.85" y="21.73" font-size="1.9" fill="#777">J2</text>
+<rect x="83.05" y="19.12" width="9.9" height="5.75" fill="none" stroke="#888" stroke-width="0.2" stroke-dasharray="1 0.8"/>
+<text x="83.85" y="21.73" font-size="1.9" fill="#777">J3</text>
+<rect x="104.30" y="19.12" width="7.4" height="5.75" fill="none" stroke="#888" stroke-width="0.2" stroke-dasharray="1 0.8"/>
+<text x="105.10" y="21.73" font-size="1.9" fill="#777">J4</text>
+<circle cx="17.00" cy="18.00" r="1.7" fill="none" stroke="#000" stroke-width="0.25"/>
+<path d="M14.10 18.00H19.90M17.00 15.10V20.90" stroke="#000" stroke-width="0.15"/>
+<text x="20.10" y="17.00" font-size="1.9">Ø3.4 M3</text>
+<circle cx="17.00" cy="76.00" r="1.7" fill="none" stroke="#000" stroke-width="0.25"/>
+<path d="M14.10 76.00H19.90M17.00 73.10V78.90" stroke="#000" stroke-width="0.15"/>
+<text x="20.10" y="75.00" font-size="1.9">Ø3.4 M3</text>
+<circle cx="111.00" cy="18.00" r="1.7" fill="none" stroke="#000" stroke-width="0.25"/>
+<path d="M108.10 18.00H113.90M111.00 15.10V20.90" stroke="#000" stroke-width="0.15"/>
+<text x="114.10" y="17.00" font-size="1.9">Ø3.4 M3</text>
+<circle cx="111.00" cy="76.00" r="1.7" fill="none" stroke="#000" stroke-width="0.25"/>
+<path d="M108.10 76.00H113.90M111.00 73.10V78.90" stroke="#000" stroke-width="0.15"/>
+<text x="114.10" y="75.00" font-size="1.9">Ø3.4 M3</text>
+<circle cx="48.40" cy="62.20" r="1.35" fill="none" stroke="#000" stroke-width="0.25"/>
+<path d="M45.85 62.20H50.95M48.40 59.65V64.75" stroke="#000" stroke-width="0.15"/>
+<text x="51.15" y="61.20" font-size="1.9">Ø2.7 M2.5</text>
+<circle cx="48.40" cy="91.80" r="1.35" fill="none" stroke="#000" stroke-width="0.25"/>
+<path d="M45.85 91.80H50.95M48.40 89.25V94.35" stroke="#000" stroke-width="0.15"/>
+<text x="51.15" y="90.80" font-size="1.9">Ø2.7 M2.5</text>
+<circle cx="79.60" cy="62.20" r="1.35" fill="none" stroke="#000" stroke-width="0.25"/>
+<path d="M77.05 62.20H82.15M79.60 59.65V64.75" stroke="#000" stroke-width="0.15"/>
+<text x="82.35" y="61.20" font-size="1.9">Ø2.7 M2.5</text>
+<circle cx="79.60" cy="91.80" r="1.35" fill="none" stroke="#000" stroke-width="0.25"/>
+<path d="M77.05 91.80H82.15M79.60 89.25V94.35" stroke="#000" stroke-width="0.15"/>
+<text x="82.35" y="90.80" font-size="1.9">Ø2.7 M2.5</text>
+<circle cx="22.00" cy="77.00" r="3.0" fill="none" stroke="#000" stroke-width="0.25"/>
+<path d="M17.80 77.00H26.20M22.00 72.80V81.20" stroke="#000" stroke-width="0.15"/>
+<text x="26.40" y="76.00" font-size="1.9">Ø6.0 STEMMA QT</text>
+<circle cx="35.50" cy="41.00" r="3.0" fill="none" stroke="#000" stroke-width="0.25"/>
+<path d="M31.30 41.00H39.70M35.50 36.80V45.20" stroke="#000" stroke-width="0.15"/>
+<text x="39.90" y="40.00" font-size="1.9">Ø6.0 STEMMA QT</text>
+<circle cx="31.00" cy="20.00" r="2.0" fill="none" stroke="#000" stroke-width="0.25"/>
+<path d="M27.80 20.00H34.20M31.00 16.80V23.20" stroke="#000" stroke-width="0.15"/>
+<text x="34.40" y="19.00" font-size="1.9">Ø4.0 MQ-3 wires</text>
+<circle cx="97.00" cy="20.00" r="2.0" fill="none" stroke="#000" stroke-width="0.25"/>
+<path d="M93.80 20.00H100.20M97.00 16.80V23.20" stroke="#000" stroke-width="0.15"/>
+<text x="100.40" y="19.00" font-size="1.9">Ø4.0 MQ-135 wires</text>
+<path d="M12 116h10" stroke="#000" stroke-width="0.4"/><path d="M12 115v2M22 115v2" stroke="#000" stroke-width="0.3"/>
+<text x="24" y="117" font-size="2.4">10 mm: check this with a ruler before drilling</text></svg>

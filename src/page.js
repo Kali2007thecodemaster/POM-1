@@ -58,6 +58,7 @@ const FAQ = [
  ['What does it cost?', `About ${money(TOTAL)} for the seven bought parts, at single-unit prices before shipping. The case is 3D-printed and the lid is a piece of acrylic.`],
  ['What can it recognise?', 'Only the scents you teach it, such as orange, coffee, vanilla or mint. It is a learning project, not a safety device: never use it to detect gas leaks, smoke or spoiled food.'],
  ['What do I need to build it?', 'A soldering iron, a 3D printer or a print service, a laptop, and a free Google Colab account for the one heavy step.'],
+ ['Can I print the case?', 'Yes. Four PETG parts, no supports, about 160 g of filament on a 220 mm bed. The STL and STEP files, a drill template for the carrier and the strength, airflow and heat checks are in the GitHub repo, in the cad folder.'],
  ['Why three sensors?', 'One sensor alone confuses many smells. Three sensors that react differently give a richer fingerprint, so similar scents are easier to tell apart.']];
 $('#qa').innerHTML = FAQ.map(([q, a], i) => `<div class="qi rv" style="--d:${i * .04}s"><details${i === 0 ? ' open' : ''}><summary>${esc(q)}<i aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12"><path d="M6 1v10M1 6h10" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></i></summary><div class="ans">${esc(a)}</div></details></div>`).join('');
 
