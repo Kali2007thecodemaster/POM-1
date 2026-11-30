@@ -201,6 +201,17 @@ footer{padding:120px 0 28px}
 .marq .ln{display:flex;gap:10px;width:max-content;will-change:transform}
 .marq .ln span{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;background:rgba(251,251,252,.8);box-shadow:var(--shadow);font:600 24px var(--hand);letter-spacing:0;color:var(--ink);white-space:nowrap}
 .marq .ln span i{width:8px;height:8px;border-radius:50%;background:var(--c)}
+.uhead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 48px;align-items:end;margin:56px 0 32px}
+.uhead p{font-size:13.5px;color:var(--ink)}.uhead p span{color:var(--ink-3)}
+.uses{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.use{padding:22px;display:flex;flex-direction:column;gap:8px;min-height:250px}
+.use .ic{display:block;width:72px;height:56px;margin-bottom:auto;overflow:visible}
+.use p{font-size:13px;color:var(--ink-3)}
+.use .try{font:500 18px/1.15 var(--hand);color:var(--ink-2);transform:rotate(-1.5deg);transform-origin:left;margin-top:4px}
+.use .try b{color:#0aa9b3;font-weight:600}
+.unote{margin:24px auto 0;text-align:center;font:600 20px var(--hand);color:var(--ink-2);max-width:none}
+@media (max-width:960px){.uses{grid-template-columns:repeat(2,minmax(0,1fr))}.uhead{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:560px){.uses{grid-template-columns:minmax(0,1fr)}.use{min-height:0}.use .ic{margin-bottom:10px}}
 .marq-cap{text-align:center;font:500 19px var(--hand);color:var(--ink-3);margin-top:8px}
 @media (prefers-reduced-motion:reduce){.js .rv,.js .tile.rv{transform:none;filter:none;transition:opacity .3s}.w>span{transform:none;transition:none}}
 </style>
@@ -229,7 +240,7 @@ footer{padding:120px 0 28px}
 <div class="prog" id="prog" aria-hidden="true"></div>
 <header class="nav" id="nav">
   <div class="wrap in">
-    <nav class="links" aria-label="Sections"><a href="#top">Home.</a><a href="#built">Parts.</a><a href="#how">How.</a><a href="#faq">FAQ.</a></nav>
+    <nav class="links" aria-label="Sections"><a href="#top">Home.</a><a href="#built">Parts.</a><a href="#how">How.</a><a href="#uses">Uses.</a><a href="#faq">FAQ.</a></nav>
     <a class="mark" href="#top" aria-label="pom-1, back to top">pom-1.</a>
     <div class="right"><span class="social"><a href="https://github.com/BioMachineLearning/openpom">OpenPOM.</a><a href="https://juanminkoa.xyz">Juan.</a></span><button type="button" class="btn cyan" data-explore>Explore</button></div>
   </div>
@@ -271,6 +282,13 @@ footer{padding:120px 0 28px}
     </div>
     <div class="steps" id="steps"></div>
     <div class="once rv"><p><b>Taught once, on a laptop.</b> <span>Sniff each scent about 30 times, let a laptop learn the fingerprints and add OpenPOM’s words, then copy one small file onto the device.</span></p></div>
+  </section>
+
+  <section class="sec wrap" id="uses" style="padding-top:40px">
+    <h2 class="ht rv">real world</h2>
+    <div class="uhead"><h2 class="rv">Where electronic noses are used, and what POM-1 could try.</h2><p class="rv">Industrial e-noses work on the same idea: several gas sensors, one fingerprint, a model that matches it. <span>POM-1 is a $70 learning version, so each card says what it could realistically test.</span></p></div>
+    <div class="uses" id="usegrid"></div>
+    <p class="unote rv">not a safety device: never use POM-1 for gas leaks, smoke, food safety or medical decisions</p>
   </section>
 
   <section class="sec wrap" id="faq" style="padding-top:40px">

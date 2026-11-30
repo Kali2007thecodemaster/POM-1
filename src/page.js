@@ -36,6 +36,22 @@ const STEPS = [
 const NOTES = ['clean air, then sample', '14 numbers', 'closest match wins', 'name + smell words'];
 $('#steps').innerHTML = STEPS.map(([t, d], i) => `<article class="st rv" style="--d:${i * .07}s"><svg class="ic" viewBox="0 0 64 56" aria-hidden="true"></svg><span class="note">${String(i + 1).padStart(2, '0')} · ${NOTES[i]}</span><h3>${esc(t)}</h3><p>${esc(d)}</p></article>`).join('');
 
+const USES = [
+ ['Food freshness', 'Fish, meat and fruit give off different gases as they age. E-noses are studied for spotting spoilage and ripeness.', 'could try: <b>fresh vs. day-old banana</b>'],
+ ['Coffee, tea and wine', 'Producers use aroma checks to catch off-batches and keep a blend consistent.', 'could try: <b>two coffee roasts</b>'],
+ ['Perfume and flavour', 'Fragrance labs compare samples against a reference, the same match-the-fingerprint idea.', 'could try: <b>matching essential oils</b>'],
+ ['Farming', 'Researchers test e-noses for crop disease, stored-grain quality and harvest timing.', 'could try: <b>herbs: basil, mint, rosemary</b>'],
+ ['Air quality', 'Indoor and factory monitors track odours and volatile chemicals over time.', 'could try: <b>logging a room over a day</b>'],
+ ['Health research', 'Breath analysis is an active research area, still far from routine use.', 'POM-1: <b>out of scope</b>, not a medical tool']];
+const UICONS = [
+ (rc, o) => [rc.ellipse(26, 34, 44, 22, o({fill: 'rgba(255,211,110,.5)', fillStyle: 'hachure', hachureGap: 4})), rc.curve([[50, 26], [58, 14], [62, 4]], o({stroke: AIR})), rc.curve([[58, 30], [66, 20], [70, 12]], o({stroke: AIR}))],
+ (rc, o) => [rc.rectangle(10, 18, 34, 30, o()), rc.arc(46, 32, 16, 14, -Math.PI / 2, Math.PI / 2, false, o()), rc.curve([[20, 14], [16, 8], [22, 2]], o({stroke: AIR})), rc.curve([[32, 14], [28, 8], [34, 2]], o({stroke: AIR}))],
+ (rc, o) => [rc.rectangle(18, 22, 30, 30, o({fill: 'rgba(231,166,255,.4)', fillStyle: 'hachure', hachureGap: 4})), rc.rectangle(26, 10, 14, 12, o()), rc.line(33, 4, 33, 10, o())],
+ (rc, o) => [rc.line(36, 54, 36, 14, o()), rc.ellipse(26, 24, 22, 10, o({fill: 'rgba(159,220,124,.6)', fillStyle: 'solid'})), rc.ellipse(46, 34, 22, 10, o({fill: 'rgba(159,220,124,.6)', fillStyle: 'solid'})), rc.line(8, 54, 64, 54, o())],
+ (rc, o) => [rc.curve([[4, 20], [20, 12], [36, 22], [56, 14]], o({stroke: AIR})), rc.curve([[4, 34], [22, 26], [38, 36], [62, 28]], o({stroke: AIR})), rc.curve([[4, 48], [20, 40], [36, 50], [56, 42]], o({stroke: AIR}))],
+ (rc, o) => [rc.circle(30, 30, 40, o()), rc.line(22, 30, 38, 30, o({strokeWidth: 2})), rc.line(30, 22, 30, 38, o({strokeWidth: 2})), rc.line(6, 54, 56, 6, o({stroke: '#d9534f', strokeWidth: 1.6}))]];
+$('#usegrid').innerHTML = USES.map(([t, d, tr], i) => `<article class="use rv" style="--d:${(i % 3) * .07}s"><svg class="ic" viewBox="0 0 72 56" aria-hidden="true"></svg><h3>${esc(t)}</h3><p>${esc(d)}</p><span class="try">${tr}</span></article>`).join('');
+
 const FAQ = [
  ['What is OpenPOM?', 'An open-source version of the "Principal Odor Map", a model that learned from thousands of molecules how people describe their smell. POM-1 uses it to put words on the scents it learns.'],
  ['Does it work yet?', 'Not yet. This page is the concept and the build plan. The next step is to build it and measure how often it gets each scent right.'],
@@ -187,6 +203,7 @@ const SK = [
  ['.marq .ln span', {r: 1.4, fill: 'rgba(251,251,252,.92)', sw: 1.1}],
  ['.btn.ghost', {r: 1.2, sw: 1.2}],
  ['.chip', {r: 1.3, sw: .9}],
+ ['.use', {r: 1.15, fill: 'rgba(251,251,252,.9)'}],
  ['.qa summary i', {shape: 'circle'}]];
 let skSeed = 1;
 function sketchOne(el, o) {
@@ -207,6 +224,10 @@ const skRO = window.ResizeObserver ? new ResizeObserver((ents) => ents.forEach((
 function buildCards() {
   if (!hasRough) return;
   SK.forEach(([sel, o]) => document.querySelectorAll(sel).forEach((el) => { if (!el._skO) { el._skO = o; if (skRO) skRO.observe(el); } el._sz = ''; sketchOne(el, o); }));
+  document.querySelectorAll('.use').forEach((el, i) => {
+    const ic = el.querySelector('svg.ic');
+    if (ic && !ic.childNodes.length) { const rc2 = rough.svg(ic); const o = (x) => Object.assign({stroke: INK, strokeWidth: 1.3, roughness: 1.2, seed: 20 + i}, x || {}); UICONS[i](rc2, o).forEach((n) => ic.appendChild(n)); }
+  });
   document.querySelectorAll('.st').forEach((el, i) => {
     const ic = el.querySelector('svg.ic');
     if (ic && !ic.childNodes.length) { const rc2 = rough.svg(ic); const o = (x) => Object.assign({stroke: INK, strokeWidth: 1.3, roughness: 1.2, seed: 3 + i}, x || {}); ICONS[i](rc2, o).forEach((n) => ic.appendChild(n)); }
@@ -232,6 +253,7 @@ const KEYS = [
  ['#how',     {e: 1,  yaw: 2.6, shift: .32,  dim: .4,  tags: 0, down: 0}],
  ['.case',    {e: .35,yaw: 3.3, shift: -.3,  dim: .14, tags: 0, down: 0}],
  ['.steps',   {e: 0,  yaw: 4.0, shift: .28,  dim: .25,  tags: 0, down: 0}],
+ ['#uses',    {e: .5, yaw: 4.5, shift: -.3,  dim: .3,  tags: 0, down: 0}],
  ['#faq',     {e: .85,yaw: 4.9, shift: .34,  dim: .6,  tags: 0, down: 0}],
  ['#build',   {e: 0,  yaw: 5.9, shift: -.32, dim: .55, tags: 0, down: 0}],
  ['footer',   {e: 1,  yaw: 6.8, shift: .3,   dim: .35,  tags: 0, down: 0}]];
