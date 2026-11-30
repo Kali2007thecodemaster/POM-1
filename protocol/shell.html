@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>pom-1. jar test protocol</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&family=Inter:wght@400;500;600&family=Caveat:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f2f2f4;--ink:#121214;--ink-2:#45454d;--ink-3:#8a8a93;--line:rgba(18,18,20,.08);--cyan:#1fe6f0;--air:#0aa9b3;
+  --disp:"Outfit","Inter",system-ui,sans-serif;--sans:"Inter",system-ui,sans-serif;--hand:"Caveat","Segoe Print",cursive;--pad:max(4vw,16px)}
+*{box-sizing:border-box;min-width:0}
+html,body{overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink-2);font:400 15px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+h1,h2,h3{margin:0;color:var(--ink);font-family:var(--disp);font-weight:500;letter-spacing:-.02em}
+a{color:var(--ink)}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:8px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 var(--pad)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;height:64px}
+.mark{font:600 22px var(--disp);letter-spacing:-.04em;color:var(--ink);text-decoration:none}
+.top .btn{white-space:nowrap;padding:0 12px}
+.mark span{font:600 22px var(--hand);color:var(--ink-3);letter-spacing:0;margin-left:6px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:10px;background:var(--ink);color:#fff;font:500 13px var(--sans);text-decoration:none}
+.btn.ghost{background:transparent;color:var(--ink)}
+.hand{font-family:var(--hand)}
+.sk{position:relative;isolation:isolate}
+.sk>svg.bd{position:absolute;inset:0;width:100%;height:100%;z-index:-1;overflow:visible;pointer-events:none}
+
+/* stage */
+.stage{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:18px;align-items:stretch}
+.view{position:relative;height:min(72vh,680px);min-height:420px}
+#viewer{position:absolute;inset:0;border-radius:6px;overflow:hidden}
+#viewer canvas{display:block}
+.hud{position:absolute;left:14px;top:12px;display:flex;flex-direction:column;gap:2px;pointer-events:none}
+.hud b{font:600 26px var(--hand);color:var(--ink)}
+.hud span{font:500 13px ui-monospace,"DM Mono",monospace;color:var(--ink-2)}
+.legend{position:absolute;right:14px;bottom:12px;display:flex;gap:14px;font:500 18px var(--hand);color:var(--ink-2);pointer-events:none;flex-wrap:wrap;justify-content:flex-end}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:middle}
+.side{display:flex;flex-direction:column;gap:12px}
+.stepcard{padding:20px 20px 18px;display:flex;flex-direction:column;gap:10px;flex:1}
+.stepcard .n{font:600 20px var(--hand);color:var(--ink-3)}
+.stepcard h2{font-size:26px;line-height:1.15}
+.stepcard p{margin:0;font-size:14px;color:var(--ink-2)}
+.stepcard ul{margin:0;padding-left:18px;font-size:13.5px}
+.stepcard li{margin:3px 0}
+.stepcard .why{font:500 19px/1.2 var(--hand);color:var(--air)}
+.ctl{display:flex;align-items:center;gap:8px}
+.ctl .grow{flex:1}
+.dots{display:flex;gap:2px;flex-wrap:wrap}
+.dots button{width:26px;height:36px;display:grid;place-items:center}
+.dots button i{width:8px;height:8px;border-radius:50%;background:#c9c9cf;transition:transform .3s,background .3s}
+.dots button[aria-current=true] i{background:var(--ink);transform:scale(1.35)}
+@media (max-width:980px){.stage{grid-template-columns:minmax(0,1fr)}.view{height:56vh;min-height:340px}}
+
+/* document */
+.doc{max-width:860px;margin:72px auto 0;padding:0 var(--pad) 96px}
+.doc h2{font-size:30px;margin:56px 0 14px}
+.doc h3{font-size:19px;margin:28px 0 8px}
+.doc p,.doc li{font-size:15px}
+.doc table{width:100%;border-collapse:collapse;font-size:14px;margin:10px 0}
+.doc th,.doc td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.doc th{font-weight:600;color:var(--ink)}
+.box{padding:18px 20px;margin:18px 0}
+.note{font:500 20px/1.25 var(--hand);color:var(--ink-2)}
+.kicker{font:600 22px var(--hand);color:var(--ink-3)}
+code{font:13px ui-monospace,monospace;background:rgba(18,18,20,.05);padding:1px 5px;border-radius:4px}
+</style>
+</head>
+<body>
+<header class="wrap top">
+  <a class="mark" href="#">pom-1.<span>jar test protocol</span></a>
+  <a class="btn ghost sk" data-sk href="#protocol">Read the full protocol</a>
+</header>
+
+<main class="wrap">
+  <section class="stage" aria-label="Animated test procedure">
+    <div class="view sk" data-sk>
+      <div id="viewer" role="img" aria-label="3D bench scene: POM-1 on its test stand over a sample jar, with five labelled jars"></div>
+      <div class="hud" aria-live="polite"><b id="hudT">Bench overview</b><span id="hudC"></span></div>
+      <div class="legend"><span><i style="background:#0aa9b3"></i>clean room air</span><span><i style="background:#ff8a3d"></i>sample headspace</span></div>
+    </div>
+    <aside class="side">
+      <article class="stepcard sk" data-sk id="card" aria-live="polite"></article>
+      <div class="ctl">
+        <button class="btn ghost sk" data-sk id="prev" aria-label="Previous step">←</button>
+        <button class="btn" id="play" aria-pressed="false">Play all</button>
+        <button class="btn ghost sk" data-sk id="next" aria-label="Next step">→</button>
+        <span class="grow"></span>
+      </div>
+      <div class="dots" id="dots" role="group" aria-label="Steps"></div>
+    </aside>
+  </section>
+</main>
+
+<article class="doc" id="protocol"></article>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/environments/RoomEnvironment.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/roughjs@4.6.6/bundled/rough.js"></script>
+<script>
+{
+/*APP*/
+}
+</script>
+</body>
+</html>

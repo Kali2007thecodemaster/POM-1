@@ -110,3 +110,29 @@ The following are rules of thumb, not simulations:
 - warping of the 120 mm plates (use a brim if the corners lift);
 - creep of the snap hooks if the lid stays closed for months;
 - the fan's real pressure curve.
+
+## Jar test rig
+
+These two extra parts let POM-1 sniff a sealed jar. The step-by-step protocol, with a 3D walkthrough, is in [`protocol/`](../protocol/): a separate page, not linked from the website.
+
+| Part | Print | Size | Mass (solid) | Notes |
+|---|---|---|---|---|
+| `pom1_rig_stand.stl` | plate down, no supports | 120 × 120 × 108.8 mm | ≤ 156 g | 3 walls with 45° diamond windows; the +x side is open so the jar slides in |
+| `pom1_rig_coupler.stl` | disc down | Ø 69.5 × 13.6 mm | 12 g | replaces the jar's flat lid under the screw band; collar (Ø 37/31) lines up with the intake |
+
+The rig dimensions assume a **250 mL regular-mouth jar, 98 mm from the table to the rim**. Measure your jar and edit `JAR` in `pom1_test_rig.py` before printing.
+
+How the parts fit:
+- The collar's bore (Ø 31) is wider than the intake grille field (Ø 30).
+- The collar has 2.5 mm of clearance in the stand's slot.
+- The band clears the stand plate by 3 mm.
+- A 3 mm foam ring on the collar compresses 1.5 mm against the base.
+
+How one sniff works:
+- The fan pulls the jar's headspace out through the collar. Room air replaces it through four Ø 6 mm vents (113 mm²).
+- Through those vents, the flow is about 0.28–0.48 L/s, *if* the fan can hold 10–30 Pa. The fan's real pressure curve is unknown, so measure it in the pilot run.
+- Pulling three chamber volumes (0.39 L) then takes **0.8–1.4 s**.
+- With about 220 mL of headspace, the chamber ends up at roughly **47 %** of the jar's concentration: $\frac{V_h}{V_p}\left(1-e^{-V_p/V_h}\right)$, assuming the jar air mixes evenly as it is drawn out.
+- What matters is that every pulse is identical, not that the chamber reaches 100 %.
+
+Numbers: `out/rig_report.json`. Rebuild the protocol page's meshes with `python3 export_rig.py`.
