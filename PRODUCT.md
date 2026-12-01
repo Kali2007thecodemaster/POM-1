@@ -32,9 +32,9 @@ Built on a perfboard carrier inside a printed PETG housing; samples sniffed from
 
 ## Capabilities and Constraints
 
-- Hardware (12 parts, 5 cables): ESP32-S3-DevKitC-1, BME688 (Adafruit #5046), MQ-3 and MQ-135 (Waveshare), ADS1115, 1.3" SH1106 OLED, NMB 3010 fan, perfboard carrier with dividers and AO3400 fan switch, printed base/chamber/housing, acrylic lid. Bought parts total $70.51 USD (single-unit listings, Nov 2026).
-- Software (6 steps): sniff, read (open BME68x API, 14-feature vector), classify (nearest centroid in C) + OLED; collect, train + OpenPOM (one notebook), export model.h + flash.
-- The project is a concept/build plan: there are no measured accuracy results yet. OLED readouts and confidences are sample data.
+- Hardware (11 parts, 4 cables): ESP32-S3-DevKitC-1, BME688 (Adafruit #5046), MQ-3 and MQ-135 (Waveshare), ADS1115, NMB 3010 fan, perfboard carrier with dividers and AO3400 fan switch, printed base/chamber/housing/snap lid. No screen: USB-C to a computer. Bought parts total $60.52 USD (single-unit listings, Nov 2026).
+- Software: firmware streams raw readings over USB serial; a browser app (Web Serial) computes the 14-feature fingerprint, recognises with nearest centroid + a not-sure threshold, teaches and tests (leave-one-session-out); OpenPOM words from one Colab run.
+- The project is a concept/build plan: there are no measured accuracy results yet. Readouts and confidences shown are sample data.
 
 ## Brand Commitments
 
