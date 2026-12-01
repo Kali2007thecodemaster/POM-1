@@ -24,15 +24,15 @@ addEventListener('scroll', () => $('#nav').classList.toggle('scrolled', scrollY 
 /* ---------- content ---------- */
 $('#tiles').innerHTML = [
  ['BME688', 'Bosch gas sensor'], ['ESP32-S3', 'Espressif chip'], ['OpenPOM', 'Smell model'],
- ['MQ-3 · MQ-135', 'Extra gas sensors'], ['ADS1115', 'Analog reader'], ['SH1106', '1.3″ OLED screen'],
- ['scikit-learn', 'Learns fingerprints'], ['Colab', 'Free GPU, used once'], ['Three.js', 'This 3D model']]
+ ['MQ-3 · MQ-135', 'Extra gas sensors'], ['ADS1115', 'Analog reader'], ['Web Serial', 'Browser app, no install'],
+ ['scikit-learn', 'Deeper analysis'], ['Colab', 'Free GPU, used once'], ['Three.js', 'This 3D model']]
   .map(([b, s], i) => `<div class="tile rv" style="--d:${(i % 3) * .06}s"><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join('');
 
 const STEPS = [
  ['Sniff', 'The fan pulls air from the sample jar across the sensors. Clean air first, then the sample.'],
  ['Read', 'Each sensor reacts a little differently. Their readings become 14 numbers, the scent’s fingerprint.'],
- ['Recognise', 'The chip finds the learned fingerprint closest to this one. If none is close, it says so.'],
- ['Show', 'The screen shows the scent’s name, its smell words, and how sure it is.']];
+ ['Recognise', 'Your computer finds the learned fingerprint closest to this one. If none is close, it says so.'],
+ ['Show', 'Your computer shows the scent’s name, its smell words, and how sure it is.']];
 const NOTES = ['clean air, then sample', '14 numbers', 'closest match wins', 'name + smell words'];
 $('#steps').innerHTML = STEPS.map(([t, d], i) => `<article class="st rv" style="--d:${i * .07}s"><svg class="ic" viewBox="0 0 64 56" aria-hidden="true"></svg><span class="note">${String(i + 1).padStart(2, '0')} · ${NOTES[i]}</span><h3>${esc(t)}</h3><p>${esc(d)}</p></article>`).join('');
 
@@ -57,7 +57,8 @@ const FAQ = [
  ['Does it work yet?', 'Not yet. This page is the concept and the build plan. The next step is to build it and measure how often it gets each scent right.'],
  ['What does it cost?', `About ${money(TOTAL)} for the seven bought parts, at single-unit prices before shipping. The case is 3D-printed and the lid is a piece of acrylic.`],
  ['What can it recognise?', 'Only the scents you teach it, such as orange, coffee, vanilla or mint. It is a learning project, not a safety device: never use it to detect gas leaks, smoke or spoiled food.'],
- ['What do I need to build it?', 'A soldering iron, a 3D printer or a print service, a laptop, and a free Google Colab account for the one heavy step.'],
+ ['Does it need a computer?', 'Yes. POM-1 has no screen: plug it in over USB-C and open the POM-1 app in Chrome or Edge. The app shows the live signals and the result, and learns new scents. Its demo mode works without the device.'],
+ ['What do I need to build it?', 'A soldering iron, a 3D printer or a print service, a computer with Chrome or Edge, and a free Google Colab account for the one heavy step.'],
  ['Can I print the case?', 'Yes. Four PETG parts, no supports, about 160 g of filament on a 220 mm bed. The STL and STEP files, a drill template for the carrier and the strength, airflow and heat checks are in the GitHub repo, in the cad folder.'],
  ['Why three sensors?', 'One sensor alone confuses many smells. Three sensors that react differently give a richer fingerprint, so similar scents are easier to tell apart.']];
 $('#qa').innerHTML = FAQ.map(([q, a], i) => `<div class="qi rv" style="--d:${i * .04}s"><details${i === 0 ? ' open' : ''}><summary>${esc(q)}<i aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12"><path d="M6 1v10M1 6h10" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></i></summary><div class="ans">${esc(a)}</div></details></div>`).join('');
@@ -96,7 +97,7 @@ document.querySelectorAll('.rv').forEach((el) => rvIO.observe(el));
 /* ---------- selection card ---------- */
 let selected = null, selCable = null, api = null;
 const root = document.documentElement;
-const CAB = {'c-ads-bme':['Data cable','ADC → gas sensor'],'c-bme-oled':['Data cable','gas sensor → screen'],'c-mq3':['Sensor cable','MQ-3 → board'],'c-mq135':['Sensor cable','MQ-135 → board'],'c-fan':['Fan cable','fan → board']};
+const CAB = {'c-ads-bme':['Data cable','ADC → gas sensor'],'c-mq3':['Sensor cable','MQ-3 → board'],'c-mq135':['Sensor cable','MQ-135 → board'],'c-fan':['Fan cable','fan → board']};
 function renderCard() {
   const c = $('#card');
   if (!selected && !selCable) { c.classList.remove('show'); c.innerHTML = ''; return; }
@@ -170,14 +171,16 @@ function buildSketch() {
   add(rc.rectangle(424, 248, 84, 70, o()), 3);
   for (let k = 0; k < 4; k++) { add(rc.line(438 + k * 18, 240, 438 + k * 18, 248, o({strokeWidth: 1})), 3); add(rc.line(438 + k * 18, 318, 438 + k * 18, 326, o({strokeWidth: 1})), 3); }
   txt(svg, 466, 290, 'ESP32', {size: 20, anchor: 'middle'});
-  txt(svg, 470, 352, 'closest match?', {size: 19, c: SOFT, anchor: 'middle', rot: 2});
-  // 5 screen
-  add(rc.curve([[466, 236], [480, 150], [470, 112]], o({strokeWidth: 1.5})), 4);
-  add(rc.linearPath([[460, 124], [470, 110], [480, 124]], o({strokeWidth: 1.5})), 4);
-  add(rc.rectangle(392, 18, 156, 88, o({fill: 'rgba(18,18,20,.06)', fillStyle: 'solid'})), 4);
-  txt(svg, 470, 64, 'MINT', {size: 34, w: 600, anchor: 'middle'});
-  txt(svg, 470, 90, 'minty · cooling · fresh', {size: 17, c: SOFT, anchor: 'middle'});
-  txt(svg, 548, 128, 'made-up example', {size: 16, c: SOFT, anchor: 'end', rot: -2});
+  txt(svg, 470, 352, 'reads + streams', {size: 19, c: SOFT, anchor: 'middle', rot: 2});
+  // 5 laptop over USB
+  add(rc.curve([[508, 284], [552, 250], [548, 176], [528, 132]], o({stroke: INK, strokeWidth: 2.2, roughness: 1.6})), 4);
+  txt(svg, 540, 206, 'USB', {size: 18, c: SOFT, anchor: 'end'});
+  add(rc.rectangle(392, 12, 156, 94, o({fill: 'rgba(18,18,20,.06)', fillStyle: 'solid'})), 4);
+  add(rc.polygon([[382, 108], [558, 108], [572, 124], [368, 124]], o({fill: 'rgba(18,18,20,.04)', fillStyle: 'solid'})), 4);
+  txt(svg, 470, 38, 'closest match:', {size: 16, c: SOFT, anchor: 'middle'});
+  txt(svg, 470, 70, 'MINT', {size: 34, w: 600, anchor: 'middle'});
+  txt(svg, 470, 94, 'minty · cool · fresh', {size: 17, c: SOFT, anchor: 'middle'});
+  txt(svg, 470, 146, 'your computer (made-up example)', {size: 17, c: SOFT, anchor: 'middle', rot: -1});
   skParts = [...svg.querySelectorAll('path')].map((p) => { const L = p.getTotalLength ? p.getTotalLength() : 200; p.style.strokeDasharray = L; p.style.strokeDashoffset = L; return {p, L, s: +p.closest('[data-step]').dataset.step}; });
   svg.querySelectorAll('.sk-t').forEach((t) => { t.style.opacity = 0; t.style.transition = 'opacity .6s'; });
 }

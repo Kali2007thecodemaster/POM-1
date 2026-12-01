@@ -1,4 +1,4 @@
-"""POM-1 printable enclosure, parametric CadQuery model.
+"""POM-1 printable enclosure, parametric CadQuery model (screenless: results go to a computer over USB).
 
 Units: mm. CAD frame: Z up, -Y = front. Three.js site frame: (x, y_up, z_front) = (X, Z, -Y).
 All positions match the site model (base y 0-4, chamber floor y 15, deck y 39-40.6, lid underside y 58).
@@ -13,7 +13,6 @@ P = dict(
     POST_XY=(47.0, 29.0), POST_D=8.0, INSERT_D=4.1, INSERT_DEPTH=6.5, M3_CLEAR=3.4,
     FAN_X=36.0, FAN=30.4, INLET_D=26.0,
     HOOK=dict(l=14.0, t=1.4, b=8.0, undercut=0.9, clear=0.15, lead_deg=30.0, ret_deg=45.0),
-    WIN=(32.0, 18.0), POCKET=(40.0, 26.0, 2.0), WIN_Z3=27.5,
     USB=dict(z3=6.2, y=52.3, w=13.6, h=7.4, r=2.0),
 )
 H = P["HOOK"]
@@ -150,10 +149,6 @@ def hook_solid(normal, tpos):
 def make_lid():
     W, T = P["W"], P["LID_T"]
     lid = rrect(W, W, P["R_OUT"], TOP_Y, T)
-    ww, wd = P["WIN"]
-    lid = lid.cut(box3(ww, T, wd, 0, TOP_Y + T / 2, P["WIN_Z3"]).edges("|Z").fillet(1.5))
-    pw, pd, ph = P["POCKET"]
-    lid = lid.cut(box3(pw, ph, pd, 0, TOP_Y + ph / 2, P["WIN_Z3"]))
     for nrm, tpos in HOOKS:
         lid = lid.union(hook_solid(nrm, tpos))
     return lid

@@ -107,17 +107,16 @@ function build3D() {
     ['GND','VCC','SCL','SDA'].forEach((s, k) => { const px = 13.89 + k * 2.54; pad(x, px, 31.5, .75, k === 0); silk(x, s, px, 29.3, .6); });
     hole(x, 1.9, 1.9); hole(x, 33.5, 1.9); hole(x, 1.9, 31.6); hole(x, 33.5, 31.6);
   });
-  T.perf = ctex(104, 88, (x, w, h) => {
+  T.perf = ctex(104, 70, (x, w, h) => {
     x.fillStyle = '#2d6a45'; x.fillRect(0, 0, w, h);
-    for (let i = 0; i < 40; i++) for (let j = 0; j < 34; j++) { const cx = 2.27 + i * 2.54, cy = 1.68 + j * 2.54;
+    for (let i = 0; i < 40; i++) for (let j = 0; j < 27; j++) { const cx = 2.27 + i * 2.54, cy = 1.97 + j * 2.54;
       x.fillStyle = '#c9cdd1'; x.beginPath(); x.arc(cx, cy, .82, 0, 7); x.fill(); x.fillStyle = '#16301f'; x.beginPath(); x.arc(cx, cy, .42, 0, 7); x.fill(); }
     font(x, 2.4, 600, '"Segoe Print", "Comic Sans MS", cursive'); x.fillStyle = '#f4f2ea'; x.textAlign = 'center';
-    x.fillText('J2 MQ-3', 28, 82.5); x.fillText('J3 MQ-135', 76, 82.5); x.fillText('J4 FAN', 96, 82.5);
+    x.fillText('J2 MQ-3', 28, 64.5); x.fillText('J3 MQ-135', 76, 64.5); x.fillText('J4 FAN', 96, 64.5);
   }, 12);
-  T.perfBot = ctex(104, 88, (x, w, h) => {
+  T.perfBot = ctex(104, 70, (x, w, h) => {
     x.fillStyle = '#2d6a45'; x.fillRect(0, 0, w, h);
-    for (let i = 0; i < 40; i++) for (let j = 0; j < 34; j++) { x.fillStyle = '#c9cdd1'; x.beginPath(); x.arc(2.27 + i * 2.54, 1.68 + j * 2.54, .82, 0, 7); x.fill(); }
-    x.translate(0, 18);
+    for (let i = 0; i < 40; i++) for (let j = 0; j < 27; j++) { x.fillStyle = '#c9cdd1'; x.beginPath(); x.arc(2.27 + i * 2.54, 1.97 + j * 2.54, .82, 0, 7); x.fill(); }
     x.strokeStyle = '#d8dbde'; x.lineWidth = 1.1; x.lineCap = 'round';
     [[20,24,20,45],[60,24,60,45],[20,45,60,45],[12,58,48,58],[56,58,92,58],[12,58,12,40],[92,58,92,30],[30,10,30,24],[78,10,78,24],[30,10,78,10]].forEach(([a, b, c2, d]) => { x.beginPath(); x.moveTo(a, b); x.lineTo(c2, d); x.stroke(); });
   }, 12);
@@ -310,7 +309,7 @@ function build3D() {
 
   /* ===== Carrier board (perfboard) with headers, dividers and fan switch ===== */
   { const g = G.deck, top = 40.6;
-    board(g, 104, 1.6, 88, 0, 39.8, 9, T.perf, M.maskG, M.fr4, T.perfBot);
+    board(g, 104, 1.6, 70, 0, 39.8, 0, T.perf, M.maskG, M.fr4, T.perfBot);
     femaleHeader(g, 22, 24, top, 11.4, true); femaleHeader(g, 22, 24, top, -11.4, true);
     femaleHeader(g, 10, -34.4, top, 10, false);
     cyl(g, 1.6, 8.5, M.nylon, -49.5, top + 4.25, 10, 16);
@@ -333,7 +332,7 @@ function build3D() {
       pinsUp(g, Array.from({length: n}, (_, k) => [x - (n - 1) * 1.25 + k * 2.5, -22.5]), top - 1.6, 1.6);
     });
     [[-47,-29],[47,-29],[-47,29],[47,29]].forEach(([a, b]) => screw(g, a, top, b));
-    [[-42,30,3.4],[-28.5,-6,3.4],[-33,-27,2.4],[33,-27,2.4]].forEach(([a, b, r]) => { cyl(g, r, 1.9, M.rubber, a, 39.8, b, 20); cyl(g, r - 1, 1.95, M.hole, a, 39.8, b, 16); }); }
+    [[-42,30,3.4],[-33,-27,2.4],[33,-27,2.4]].forEach(([a, b, r]) => { cyl(g, r, 1.9, M.rubber, a, 39.8, b, 20); cyl(g, r - 1, 1.95, M.hole, a, 39.8, b, 16); }); }
 
   /* ===== ESP32-S3-DevKitC-1 on the female headers ===== */
   { const g = G.esp32, x = 24, L = 62.74, py = 49.9, sy = 50.7;
@@ -365,17 +364,6 @@ function build3D() {
     box(g, .8, 4.2, 10, M.hole, 60.1, 52.3, 6.2, 1.6);
     box(g, 120, 1.2, 1.2, M.blueTrim, 0, 57.4, 59.6, .3);
     [[-57,-57],[57,-57],[-57,57],[57,57]].forEach(([a, b]) => box(g, 5, h, 5, M.petg, a + (a > 0 ? -.5 : .5), y, b + (b > 0 ? -.5 : .5), 1)); }
-
-  /* ===== OLED on brass standoffs ===== */
-  { const g = G.oled, z = 30;
-    [[-15.6,15.2],[15.6,15.2],[-15.6,44.8],[15.6,44.8]].forEach(([a, b]) => { cyl(g, 1.75, 13.6, M.brass, a, 47.4, b, 6); screw(g, a, 55.4, b); });
-    board(g, 35.4, 1.2, 33.5, 0, 54.8, z, T.oledPcb, M.maskB, M.fr4);
-    box(g, 34.5, 1.4, 23, M.plastic, 0, 56.1, z - 2.5, .3);
-    const s = add(g, new THREE.PlaneGeometry(30, 16), M.screen, 0, 56.83, z - 2.5); s.rotation.x = -Math.PI / 2; s.castShadow = false;
-    box(g, 12, .25, 4, std(0xc9a24f, .4, .6), 0, 55.4, z + 9.5, .1);
-    pinsUp(g, [0, 1, 2, 3].map((k) => [-3.81 + k * 2.54, 44.8]), 48.2, 6);
-    box(g, 10.2, 2.5, 2.5, M.plastic, 0, 53, 44.8, .2);
-    dupont(g, [0, 1, 2, 3].map((k) => [-3.81 + k * 2.54, 44.8]), 41.7); }
 
   /* ===== Lid: transmissive smoked acrylic + printed black mask ===== */
   { const g = G.lid; const m = box(g, 120, 3, 120, M.glass, 0, 59.5, 0, 2.5); m.castShadow = false;
@@ -612,7 +600,7 @@ function build3D() {
   $('#lab').addEventListener('click', () => setLabels(!showLabels));
   $('#rot').addEventListener('click', () => setRot(!controls.autoRotate));
   $('#mode').addEventListener('click', () => setMode(mode === 'line' ? 'solid' : 'line'));
-  const HERO_TAGS = ['lid', 'oled', 'bme', 'fan'];
+  const HERO_TAGS = ['lid', 'esp32', 'bme', 'fan'];
   function story(s) {
     wireFocus = false; setAir(false); setWires(true); setLabels(true); setRot(!!s.rot && !explore);
     if (s.e != null && Math.abs(meanE() - s.e) > .02) startAnim(s.e);

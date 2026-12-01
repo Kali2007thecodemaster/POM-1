@@ -180,27 +180,27 @@
   "bridges": 0,
   "longest_bridge_span_mm": 0.0,
   "bridge_list_span_len_z": [],
-  "wall_min_mm": 1.19,
-  "wall_p1_mm": 1.19,
+  "wall_min_mm": 1.39,
+  "wall_p1_mm": 1.39,
   "thin_spots_under_1mm": [],
-  "volume_cm3_solid": 44.1,
-  "mass_g_printed": 26.1,
-  "mass_g_if_100pct": 56.0,
-  "filament_m": 8.54
+  "volume_cm3_solid": 46.9,
+  "mass_g_printed": 26.8,
+  "mass_g_if_100pct": 59.5,
+  "filament_m": 8.79
  },
  "assembly": {
-  "total_mass_g": 257.0,
+  "total_mass_g": 242.0,
   "printed_mass_g": 160.0,
-  "electronics_mass_g_estimate": 97.0,
+  "electronics_mass_g_estimate": 82.0,
   "cg_site_xyz_mm": [
-   2.2,
-   30.7,
-   1.3
+   2.3,
+   29.6,
+   -0.4
   ],
-  "cg_height_above_table_mm": 35.8,
-  "tip_over_tilt_deg": 52.1,
-  "usb_side_pull_to_tip_N": 1.92,
-  "usb_side_pull_to_slide_N": 1.51
+  "cg_height_above_table_mm": 34.7,
+  "tip_over_tilt_deg": 53.0,
+  "usb_side_pull_to_tip_N": 1.81,
+  "usb_side_pull_to_slide_N": 1.42
  },
  "snap_hooks": {
   "count": 4,
@@ -218,9 +218,9 @@
  "lid_press": {
   "press_N": 20.0,
   "centre_deflection_mm": 0.48,
-  "gap_to_oled_glass_mm": 1.17,
-  "press_to_touch_oled_N": 49.0,
-  "note": "window and pocket sit 27.5 mm off-centre; plate-with-hole stiffness loss ignored"
+  "gap_to_tallest_part_mm": 4.0,
+  "press_to_touch_parts_N": 166.0,
+  "note": "solid lid; simply supported edges are a conservative assumption (the hooks add some clamping)"
  },
  "air_and_heat": {
   "areas_mm2": {
@@ -249,18 +249,19 @@
  "interference": "none",
  "clearances_mm": {
   "MQ-135 cap top to carrier underside": 1.8,
-  "OLED glass to lid underside": 1.17,
+  "ESP32 / ADS1115 tops to lid underside": 4.0,
   "fan top to chamber floor (foam ring)": 1.0,
   "hook outer face to wall": 0.15,
   "USB-C plug to cut-out, each side": 0.62,
-  "carrier front edge to front hook at full deflection": 2.2,
+  "carrier front edge to front hook at full deflection": 20.2,
   "fan cable channel, chamber to housing wall": 5.5
  },
  "cable_bends": {
   "MQ pins -> carrier pass-through (8 mm offset, 10 mm rise), radius mm": 5.1,
   "fan lead over carrier edge, radius mm (3 mm fillet on the corner)": 3.0,
   "26 AWG hook-up wire, 1.3 mm OD: static minimum ~ 3 x OD": 3.9,
-  "OLED and lid": "OLED stays on the carrier, so opening the lid moves no cable",
+  "lid": "nothing is mounted to the lid, so opening it moves no cable",
+  "USB-C": "use a right-angle cable to cut the side load on the port",
   "MQ harness pass-through": "holes at (+-33, -27), inside the chamber and clear of the J2/J3 plugs"
  }
 }

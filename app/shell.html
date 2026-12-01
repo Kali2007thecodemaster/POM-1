@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>pom-1. app</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&family=Inter:wght@400;500;600&family=Caveat:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f2f2f4;--ink:#121214;--ink-2:#45454d;--ink-3:#8a8a93;--line:rgba(18,18,20,.08);--cyan:#1fe6f0;--air:#0aa9b3;--orange:#ff8a3d;--bad:#c2410c;
+  --disp:"Outfit","Inter",system-ui,sans-serif;--sans:"Inter",system-ui,sans-serif;--hand:"Caveat","Segoe Print",cursive;--mono:ui-monospace,"DM Mono",Menlo,monospace}
+*{box-sizing:border-box;min-width:0}
+html,body{overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink-2);font:400 14px/1.55 var(--sans);-webkit-font-smoothing:antialiased}
+h1,h2,h3{margin:0;color:var(--ink);font-family:var(--disp);font-weight:500;letter-spacing:-.02em}
+button,select,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:8px}
+.wrap{max-width:1280px;margin:0 auto;padding:0 max(3vw,14px)}
+.top{display:flex;align-items:center;gap:12px;min-height:64px;flex-wrap:wrap}
+.mark{font:600 22px var(--disp);letter-spacing:-.04em;color:var(--ink);margin-right:auto}
+.mark span{font:600 22px var(--hand);color:var(--ink-3);letter-spacing:0;margin-left:6px}
+.pill{display:inline-flex;align-items:center;gap:8px;min-height:32px;padding:0 12px;border-radius:999px;background:#fff;box-shadow:0 0 0 1px var(--line);font:500 12.5px var(--sans)}
+.pill i{width:8px;height:8px;border-radius:50%;background:#c9c9cf}
+.pill.on i{background:#22c55e}.pill.demo i{background:var(--orange)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 16px;border-radius:10px;background:var(--ink);color:#fff;font:500 13px var(--sans)}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn.cyan{background:var(--cyan);color:var(--ink)}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.sk{position:relative;isolation:isolate}
+.sk>svg.bd{position:absolute;inset:0;width:100%;height:100%;z-index:-1;overflow:visible;pointer-events:none}
+.card{padding:18px}
+.grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:start;padding-bottom:40px}
+@media (max-width:1100px){.grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.grid>.c1{grid-column:1/-1}}
+@media (max-width:720px){.grid{grid-template-columns:minmax(0,1fr)}}
+.col{display:flex;flex-direction:column;gap:14px}
+.k{font:600 19px var(--hand);color:var(--ink-3)}
+h2{font-size:20px}
+canvas{display:block;width:100%}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font:500 17px var(--hand);color:var(--ink-2);margin-top:6px}
+.legend i{display:inline-block;width:14px;height:3px;border-radius:2px;margin-right:6px;vertical-align:middle}
+.state{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.state b{font:600 15px var(--mono);color:var(--ink)}
+.state span{font:500 13px var(--mono)}
+.prog{height:4px;border-radius:2px;background:rgba(18,18,20,.08);margin:8px 0 14px;overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:var(--ink);transition:width .2s linear}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+.result{text-align:center;padding:26px 18px}
+.result .name{font:600 clamp(34px,4.4vw,52px)/1 var(--disp);letter-spacing:-.04em;color:var(--ink);margin:6px 0 8px}
+.result .words{font:600 24px var(--hand);color:var(--air);min-height:30px}
+.bar{height:8px;border-radius:4px;background:rgba(18,18,20,.08);margin:14px auto 6px;max-width:320px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--ink);width:0;transition:width .6s cubic-bezier(.2,.8,.2,1)}
+.small{font-size:12.5px;color:var(--ink-3)}
+.mono{font-family:var(--mono);font-size:12px}
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+th,td{padding:5px 6px;border-bottom:1px solid var(--line);text-align:left}
+th{color:var(--ink);font-weight:600}
+td.n{text-align:right;font-variant-numeric:tabular-nums}
+label.f{display:flex;flex-direction:column;gap:4px;font-size:12.5px;color:var(--ink-2)}
+select,input[type=text]{min-height:40px;padding:0 10px;border-radius:8px;border:1px solid rgba(18,18,20,.18);background:#fff}
+textarea{width:100%;min-height:110px;padding:8px;border-radius:8px;border:1px solid rgba(18,18,20,.18);background:#fff;font:12px var(--mono)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.note{font:500 18px/1.2 var(--hand);color:var(--ink-2)}
+.warn{font-size:12.5px;color:var(--bad)}
+details summary{cursor:pointer;font-weight:600;color:var(--ink);min-height:36px;display:flex;align-items:center}
+.cm td,.cm th{text-align:center;padding:4px}
+.cm td.hit{background:rgba(31,230,240,.25);font-weight:600}
+</style>
+</head>
+<body>
+<header class="wrap top">
+  <span class="mark">pom-1.<span>app</span></span>
+  <span class="pill" id="conn"><i></i><span>Not connected</span></span>
+  <button class="btn" id="bConnect" type="button">Connect POM-1</button>
+  <button class="btn ghost sk" data-sk id="bDemo" type="button" aria-pressed="false">Demo mode</button>
+</header>
+
+<main class="wrap grid">
+  <section class="col c1">
+    <div class="card sk" data-sk>
+      <span class="k">live sensors</span>
+      <h2>Signals vs. clean-air baseline</h2>
+      <canvas id="chart" height="260" aria-label="Live chart of sensor signals"></canvas>
+      <div class="legend"><span><i style="background:#121214"></i>BME688, 10 heater steps</span><span><i style="background:#ff8a3d"></i>MQ-3</span><span><i style="background:#0aa9b3"></i>MQ-135</span></div>
+      <p class="small" id="env" style="margin:6px 0 0">Temperature —, humidity —</p>
+    </div>
+    <div class="card sk" data-sk>
+      <span class="k">fingerprint of the last sniff</span>
+      <canvas id="fp" height="150" aria-label="Bar chart of the 14 fingerprint values"></canvas>
+      <p class="small" style="margin:4px 0 0">ln(R / R₀) for each channel. Bars below zero: the gas lowered that sensor's resistance.</p>
+    </div>
+  </section>
+
+  <section class="col">
+    <div class="card sk" data-sk>
+      <div class="state"><b id="st">IDLE</b><span id="stT"></span></div>
+      <div class="prog"><i id="stP"></i></div>
+      <div class="row">
+        <button class="btn ghost sk" data-sk id="bBase" type="button" disabled>Baseline</button>
+        <button class="btn" id="bSniff" type="button" disabled>Sniff</button>
+        <button class="btn ghost sk" data-sk id="bFlush" type="button" disabled>Flush</button>
+      </div>
+      <p class="small" id="hint" style="margin:10px 0 0">Connect the device (Chrome or Edge) or turn on Demo mode.</p>
+      <div id="demoBox" hidden style="margin-top:12px">
+        <label class="f">Demo: jar under the device
+          <select id="demoJar"></select></label>
+        <p class="small" style="margin:6px 0 0">Simulated sensor data, 10× faster than real time.</p>
+      </div>
+    </div>
+    <div class="card sk result" data-sk aria-live="polite">
+      <span class="k" id="rK">result</span>
+      <div class="name" id="rName">—</div>
+      <div class="words" id="rWords"></div>
+      <div class="bar"><i id="rBar"></i></div>
+      <div class="small" id="rMeta">Teach POM-1 a few scents, then sniff.</div>
+    </div>
+  </section>
+
+  <section class="col">
+    <div class="card sk" data-sk>
+      <span class="k">teach</span>
+      <h2>Save the last sniff</h2>
+      <div class="two" style="margin-top:10px">
+        <label class="f">What was in the jar<select id="label"></select></label>
+        <label class="f">Session<input type="text" id="session" value="S1" maxlength="12"></label>
+      </div>
+      <div class="row" style="margin-top:10px">
+        <button class="btn" id="bSave" type="button" disabled>Save sniff</button>
+        <button class="btn ghost sk" data-sk id="bTrain" type="button" disabled>Train</button>
+      </div>
+      <p class="small" id="trainMsg" style="margin:10px 0 0"></p>
+      <table id="counts" style="margin-top:8px"></table>
+      <div id="cm" style="margin-top:10px"></div>
+    </div>
+    <div class="card sk" data-sk>
+      <span class="k">data</span>
+      <div class="row">
+        <button class="btn ghost sk" data-sk id="bCsv" type="button">Export sniffs (.csv)</button>
+        <button class="btn ghost sk" data-sk id="bModel" type="button">Export model (.json)</button>
+        <label class="btn ghost sk" data-sk>Import model<input type="file" id="fModel" accept=".json" hidden></label>
+        <button class="btn ghost sk" data-sk id="bClear" type="button">Clear sniffs</button>
+      </div>
+      <details style="margin-top:10px">
+        <summary>Smell words per scent</summary>
+        <p class="small">Placeholder examples. Replace them with the top descriptors from your OpenPOM run in Colab (one line per scent: <span class="mono">coffee: roasted, nutty, bitter</span>).</p>
+        <textarea id="words" spellcheck="false"></textarea>
+      </details>
+    </div>
+  </section>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/roughjs@4.6.6/bundled/rough.js"></script>
+<script>
+{
+/*APP*/
+}
+</script>
+</body>
+</html>

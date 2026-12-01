@@ -36,9 +36,9 @@ const key = new THREE.DirectionalLight(0xffffff, 1.5); key.position.set(260, 620
 key.shadow.mapSize.set(2048, 2048); Object.assign(key.shadow.camera, {left: -380, right: 380, top: 380, bottom: -380, near: 50, far: 1800}); key.shadow.bias = -.0004; scene.add(key);
 const ground = new THREE.Mesh(new THREE.PlaneGeometry(4000, 4000), new THREE.ShadowMaterial({opacity: .13}));
 ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; scene.add(ground);
-const bench = new THREE.Mesh(new THREE.PlaneGeometry(760, 520), new THREE.MeshStandardMaterial({color: 0xe9e6df, roughness: .9}));
-bench.rotation.x = -Math.PI / 2; bench.position.set(-40, -.2, 20); bench.receiveShadow = true; scene.add(bench);
-const grid = new THREE.GridHelper(760, 38, 0xd8d4cb, 0xdcd8cf); grid.position.set(-40, 0, 20); grid.scale.z = 520 / 760; scene.add(grid);
+const bench = new THREE.Mesh(new THREE.PlaneGeometry(900, 560), new THREE.MeshStandardMaterial({color: 0xe9e6df, roughness: .9}));
+bench.rotation.x = -Math.PI / 2; bench.position.set(20, -.2, -10); bench.receiveShadow = true; scene.add(bench);
+const grid = new THREE.GridHelper(900, 45, 0xd8d4cb, 0xdcd8cf); grid.position.set(20, 0, -10); grid.scale.z = 560 / 900; scene.add(grid);
 
 const std = (c, r, m, o) => new THREE.MeshStandardMaterial(Object.assign({color: c, roughness: r, metalness: m || 0}, o || {}));
 const MAT = {petg: std(0x2b2d32, .5, .05), petgD: std(0x1d1e21, .55, .04), rig: std(0xd7d8dc, .6, .02), coupler: std(0xe7e8eb, .55, .02),
@@ -59,19 +59,35 @@ const stand = mesh(geoFrom(MESH.stand), MAT.rig); scene.add(stand);
 const dev = new THREE.Group(); scene.add(dev);
 [['base', MAT.petgD], ['chamber', MAT.petg], ['housing', MAT.petg], ['lid', MAT.petgD]].forEach(([k, m]) => dev.add(mesh(geoFrom(MESH[k]), m)));
 [[-46, -46], [46, -46], [-46, 46], [46, 46]].forEach(([x, z]) => { const f = mesh(new THREE.CylinderGeometry(6.35, 6.35, 5.1, 28), MAT.rubber); f.position.set(x, -2.55, z); dev.add(f); });
-const oc = document.createElement('canvas'); oc.width = 256; oc.height = 128; const ox = oc.getContext('2d');
+/* laptop running the POM-1 app, linked by a USB-C cable */
+const oc = document.createElement('canvas'); oc.width = 640; oc.height = 400; const ox = oc.getContext('2d');
 const oTex = new THREE.CanvasTexture(oc); oTex.encoding = THREE.sRGBEncoding;
-const oled = new THREE.Mesh(new THREE.PlaneGeometry(30, 16), new THREE.MeshBasicMaterial({map: oTex, toneMapped: false}));
-oled.rotation.x = -Math.PI / 2; oled.position.set(0, 61.3, 27.5); dev.add(oled);
+const laptop = new THREE.Group(); laptop.position.set(300, 0, -120); laptop.rotation.y = .1; scene.add(laptop);
+const lb = mesh(new THREE.BoxGeometry(300, 10, 210), std(0xc9cbd0, .45, .6)); lb.position.y = 5; laptop.add(lb);
+const kb = mesh(new THREE.BoxGeometry(270, 1, 110), std(0x2a2b2f, .7)); kb.position.set(0, 10.4, -20); laptop.add(kb);
+const hinge = new THREE.Group(); hinge.position.set(0, 10, -105); hinge.rotation.x = -.26; laptop.add(hinge);
+const lid = mesh(new THREE.BoxGeometry(300, 200, 6), std(0xc9cbd0, .45, .6)); lid.position.set(0, 100, -3); hinge.add(lid);
+const scr = new THREE.Mesh(new THREE.PlaneGeometry(282, 176), new THREE.MeshBasicMaterial({map: oTex, toneMapped: false})); scr.position.set(0, 102, .2); hinge.add(scr);
+const cableMat = std(0x1b1c1f, .6);
+let cable = null, cableY = null;
+function updateCable() {
+  const d = dev.position.y; if (cableY !== null && Math.abs(d - cableY) < .05) return; cableY = d;
+  laptop.updateMatrixWorld(true); const port = laptop.localToWorld(V(-150, 6, 40));
+  const c = new THREE.CatmullRomCurve3([V(60, d + 52.3, 6.2), V(80, d + 52.3, 6.2), V(110, Math.max(8, d - 30), 20), V(port.x - 30, 3, port.z + 10), V(port.x - 4, 6, port.z)]);
+  if (cable) { scene.remove(cable); cable.geometry.dispose(); }
+  cable = mesh(new THREE.TubeGeometry(c, 60, 2, 8), cableMat); scene.add(cable);
+}
 function drawOLED(a, b, bar) {
-  ox.fillStyle = '#000'; ox.fillRect(0, 0, 256, 128); ox.fillStyle = '#f2f6f8';
-  ox.font = '600 15px ui-monospace, monospace'; ox.fillText('POM-1', 12, 22);
-  ox.font = '600 40px ui-monospace, monospace'; ox.fillText(a, 12, 72);
-  ox.font = '500 17px ui-monospace, monospace'; ox.fillText(b || '', 12, 100);
-  if (bar != null) { ox.fillStyle = '#333'; ox.fillRect(12, 110, 232, 7); ox.fillStyle = '#f2f6f8'; ox.fillRect(12, 110, 232 * bar, 7); }
+  const x = ox; x.fillStyle = '#f2f2f4'; x.fillRect(0, 0, 640, 400);
+  x.fillStyle = '#121214'; x.font = '600 26px Outfit, Inter, sans-serif'; x.fillText('pom-1. app', 28, 46);
+  x.fillStyle = '#22c55e'; x.beginPath(); x.arc(470, 38, 7, 0, 7); x.fill(); x.fillStyle = '#45454d'; x.font = '500 18px Inter, sans-serif'; x.fillText('connected', 486, 44);
+  x.fillStyle = '#ffffff'; x.fillRect(28, 76, 584, 290); x.strokeStyle = '#121214'; x.lineWidth = 2; x.strokeRect(28, 76, 584, 290);
+  x.fillStyle = '#121214'; x.textAlign = 'center'; x.font = '600 64px Outfit, Inter, sans-serif'; x.fillText(a, 320, 200);
+  x.fillStyle = '#0aa9b3'; x.font = '600 30px Caveat, "Segoe Print", cursive'; x.fillText(b || '', 320, 250); x.textAlign = 'left';
+  if (bar != null) { x.fillStyle = '#e3e3e8'; x.fillRect(150, 290, 340, 12); x.fillStyle = '#121214'; x.fillRect(150, 290, 340 * bar, 12); }
   oTex.needsUpdate = true;
 }
-drawOLED('READY', 'place a jar');
+drawOLED('Ready', 'place a jar');
 
 /* jars */
 const SAMPLES = [
@@ -188,8 +204,8 @@ function countdown(label, secs, ms, tk, oledA) {
 const DEV_ON = RIG.Y_DEVICE, DEV_UP = RIG.Y_DEVICE + 70, ACT = 1;
 const RIGPOS = V(RIG.GX, 0, 0);
 const CAM = {
-  over: [V(420, 400, 620), V(-90, 60, 10)], prep: [V(60, 300, 420), V(-245, 40, 0)],
-  rig: [V(360, 250, 380), V(10, 100, 0)], jar: [V(-30, 230, 160), V(-245, 80, -90)], pulse: [V(300, 170, 300), V(0, 120, 0)],
+  over: [V(520, 460, 700), V(-10, 60, -20)], prep: [V(60, 300, 420), V(-245, 40, 0)],
+  rig: [V(360, 250, 380), V(10, 100, 0)], laptop: [V(380, 300, 420), V(180, 90, -60)], jar: [V(-30, 230, 160), V(-245, 80, -90)], pulse: [V(300, 170, 300), V(0, 120, 0)],
 };
 function setLid(j, mode) {
   if (mode === 'coupler') { j.lid.visible = false; coupler.visible = true; j.g.add(coupler); coupler.position.set(0, LIDY, 0); }
@@ -215,12 +231,12 @@ const STEPS = [
     li: ['Coffee 5.0 g, orange zest 3.0 g, vanilla bean 1.0 g, mint 3.0 g, blank: a cotton pad.', 'One jar per scent, always the same jar. Gaskets keep smells.', 'Use vanilla bean, not extract: extract is mostly alcohol and the MQ-3 would learn “alcohol”.'],
     why: 'A sealed jar reaches a steady headspace, so every sniff starts from the same concentration.',
     run: async (tk) => { await camTo(...CAM.prep, 1300, tk); for (const j of jars) { await moveTo(j.g, j.home.clone().add(V(0, 0, 0)), 260, tk, 14); } await countdown('Equilibrate', 900, 3000, tk); }},
-  {t: 'Warm up, then a clean-air baseline', time: '30 min warm-up · 60 s baseline', cam: 'rig', pose: {at: 'shelf', lid: 'plain', flow: 'flush', oled: ['BASELINE', 'clean air'], cam: 'rig'},
-    p: 'Power POM-1 with no jar under it. The heaters need time to settle; then the fan pulls room air through and the device records its baseline.',
+  {t: 'Warm up, then a clean-air baseline', time: '30 min warm-up · 60 s baseline', cam: 'rig', pose: {at: 'shelf', lid: 'plain', flow: 'flush', oled: ['Baseline', 'clean air'], cam: 'rig'},
+    p: 'Plug POM-1 into the laptop and open the POM-1 app. With no jar under it, let the heaters settle, then press Baseline: the fan pulls room air through and the app stores the clean-air readings.',
     li: ['Very first use: run the heaters 24–48 h before collecting any data (burn-in).', 'Every session: 30 min warm-up, then 60 s of clean air.'],
     why: 'Every sniff is measured against this baseline, so a drifting sensor does not look like a new smell.',
-    run: async (tk) => { await camTo(...CAM.rig, 1300, tk); flow = 'flush'; await countdown('Baseline', 60, 3000, tk, 'BASELINE'); drawOLED('BASELINE', 'clean air', 1); }},
-  {t: 'Swap the lid for the coupler', time: '≤ 5 s, same every time', cam: 'jar', pose: {at: 'shelf', lid: 'coupler', oled: ['BASELINE', 'clean air', 1], cam: 'jar'},
+    run: async (tk) => { await camTo(...CAM.rig, 1300, tk); flow = 'flush'; await countdown('Baseline', 60, 3000, tk, 'Baseline'); drawOLED('Baseline', 'clean air saved', 1); }},
+  {t: 'Swap the lid for the coupler', time: '≤ 5 s, same every time', cam: 'jar', pose: {at: 'shelf', lid: 'coupler', oled: ['Baseline', 'clean air saved', 1], cam: 'jar'},
     p: 'Unscrew the band, lift off the plain lid, drop the printed coupler on and screw the band back. Do it quickly and the same way every time.',
     li: ['The collar lines up with POM-1’s intake grille.', 'Four Ø 6 mm vents let clean room air in while the fan pulls the jar’s air out.'],
     why: 'Some headspace escapes during the swap. Keeping it short and identical makes that loss the same for every sniff.',
@@ -229,36 +245,36 @@ const STEPS = [
       await moveTo(j.lid, j.g.position.clone().add(V(0, 160, 0)), 350, tk); await moveTo(j.lid, aside, 500, tk, 30);
       j.g.add(coupler); coupler.visible = true; coupler.position.set(0, LIDY + 90, 0); await moveTo(coupler, V(0, LIDY, 0), 600, tk);
       await moveTo(j.band, V(0, 0, 0), 500, tk); }},
-  {t: 'Slide the jar under POM-1', time: '≈ 5 s', cam: 'rig', pose: {at: 'rig', lid: 'coupler', oled: ['READY', 'jar placed'], cam: 'rig'},
+  {t: 'Slide the jar under POM-1', time: '≈ 5 s', cam: 'rig', pose: {at: 'rig', lid: 'coupler', oled: ['Ready', 'jar placed'], cam: 'rig'},
     p: 'Lift POM-1 a little, slide the jar in from the open side of the stand so the collar passes through the slot, then set POM-1 back on its feet.',
     li: ['The foam ring on the collar seals against the base around the intake.', 'Don’t press down: the foam is sized to seal under the device’s own weight.'],
     why: 'Now the only way for air to reach the sensors is from inside the jar.',
     run: async (tk) => { const j = jars[ACT]; await camTo(...CAM.rig, 1000, tk); await moveTo(dev, V(0, DEV_UP, 0), 700, tk);
       await moveTo(j.g, j.home.clone().add(V(0, 40, 0)), 400, tk); await moveTo(j.g, V(j.home.x, 40, 190), 700, tk); await moveTo(j.g, V(210, 40, 190), 1000, tk); await moveTo(j.g, V(210, 0, 0), 800, tk); await moveTo(j.g, RIGPOS, 1000, tk);
-      await moveTo(dev, V(0, DEV_ON, 0), 800, tk); drawOLED('READY', 'jar placed'); }},
-  {t: 'Pulse the fan for 1 second', time: '1 s (tune 0.8–1.4 s)', cam: 'pulse', pose: {at: 'rig', lid: 'coupler', flow: 'pulse', oled: ['SNIFF', 'fan pulse'], cam: 'pulse'},
+      await moveTo(dev, V(0, DEV_ON, 0), 800, tk); drawOLED('Ready', 'jar placed'); }},
+  {t: 'Pulse the fan for 1 second', time: '1 s (tune 0.8–1.4 s)', cam: 'pulse', pose: {at: 'rig', lid: 'coupler', flow: 'pulse', oled: ['Sniff', 'fan pulse'], cam: 'pulse'},
     p: 'A short fan pulse pulls about 0.4 L from the jar: three times the chamber’s volume. The jar’s air (orange) fills the chamber while clean room air (blue) enters through the coupler vents.',
     li: ['The chamber ends up at roughly half the jar’s concentration. That is fine as long as the pulse is identical every time.', 'Pulse length depends on how hard the fan can pull through the vents: measure it once in the pilot.'],
     why: 'One fixed pulse gives every sniff the same dose.',
-    run: async (tk) => { await camTo(...CAM.pulse, 1100, tk); drawOLED('SNIFF', 'fan pulse'); flow = 'pulse'; $('#hudC').textContent = 'Fan on · 1 s (shown slower)'; await wait(4200, tk); }},
-  {t: 'Hold and read for 60 seconds', time: '60 s, fan off', cam: 'pulse', pose: {at: 'rig', lid: 'coupler', oled: ['READING', '1:00', 1], cam: 'pulse'},
+    run: async (tk) => { await camTo(...CAM.pulse, 1100, tk); drawOLED('Sniff', 'fan pulse'); flow = 'pulse'; $('#hudC').textContent = 'Fan on · 1 s (shown slower)'; await wait(4200, tk); }},
+  {t: 'Hold and read for 60 seconds', time: '60 s, fan off', cam: 'pulse', pose: {at: 'rig', lid: 'coupler', oled: ['Reading', '1:00', 1], cam: 'pulse'},
     p: 'Fan off. The air sits still in the chamber while the BME688 steps through its 10 heater temperatures and the MQ sensors settle.',
     li: ['Record at least 3 full heater cycles.', 'Use the last cycles, not the first seconds: the readings rise, then level off.'],
     why: 'Still air gives a steady reading; moving air would add noise.',
-    run: async (tk) => { flow = 'none'; await countdown('Hold', 60, 6000, tk, 'READING'); }},
-  {t: 'Read the result, write it down', time: '≈ 10 s', cam: 'pulse', pose: {at: 'rig', lid: 'coupler', oled: ['COFFEE', 'roasted · 88%'], cam: 'pulse'},
-    p: 'POM-1 shows its best match and how sure it is. Log it next to what was really in the jar, with the time, room temperature and humidity.',
-    li: ['Example screen only: nothing has been measured yet.', 'Log every sniff, including wrong and “not sure” ones.'],
+    run: async (tk) => { flow = 'none'; await countdown('Hold', 60, 6000, tk, 'Reading'); }},
+  {t: 'Read the result on the laptop', time: '≈ 10 s', cam: 'laptop', pose: {at: 'rig', lid: 'coupler', oled: ['Coffee', 'roasted, nutty, bitter', .88], cam: 'laptop'},
+    p: 'The app shows the best match, its smell words and how sure it is. Pick what was really in the jar and press Save sniff, then note room temperature and humidity on the log sheet.',
+    li: ['Example result only: nothing has been measured yet.', 'Save every sniff, including wrong and “not sure” ones: the app exports them all as CSV.'],
     why: 'The log is the experiment. Without the true label next to each guess there is nothing to score.',
-    run: async (tk) => { drawOLED('COFFEE', 'roasted · 88%', .88); $('#hudC').textContent = 'Example result, not real data'; await wait(1500, tk); }},
-  {t: 'Remove the jar and flush', time: '≥ 120 s', cam: 'rig', pose: {at: 'shelf', lid: 'plain', flow: 'flush', oled: ['FLUSH', '0:00', 1], cam: 'rig'},
+    run: async (tk) => { await camTo(...CAM.laptop, 1200, tk); drawOLED('Coffee', 'roasted, nutty, bitter', .88); $('#hudC').textContent = 'Example result, not real data'; await wait(1500, tk); }},
+  {t: 'Remove the jar and flush', time: '≥ 120 s', cam: 'rig', pose: {at: 'shelf', lid: 'plain', flow: 'flush', oled: ['Flush', '0:00', 1], cam: 'rig'},
     p: 'Lift POM-1, slide the jar out, put the plain lid back. Set POM-1 down and run the fan until the readings return to the baseline.',
     li: ['Flush at least 120 s, and longer if the readings are more than 5 % from baseline.', 'Reseal the jar and let it rest 10 min before the next sniff from it, or prepare a fresh one.'],
     why: 'Leftover smell in the chamber would leak into the next sniff.',
     run: async (tk) => { const j = jars[ACT]; await camTo(...CAM.rig, 900, tk); await moveTo(dev, V(0, DEV_UP, 0), 700, tk);
       await moveTo(j.g, V(210, 0, 0), 900, tk); await moveTo(j.g, V(210, 40, 190), 700, tk); await moveTo(j.g, V(j.home.x, 40, 190), 1000, tk); await moveTo(j.g, j.home, 600, tk); await moveTo(dev, V(0, DEV_ON, 0), 700, tk);
-      setLid(j, 'plain'); j.g.attach(j.lid); j.lid.position.set(0, LIDY + 1, 0); flow = 'flush'; await countdown('Flush', 120, 4000, tk, 'FLUSH'); }},
-  {t: 'Repeat in a shuffled order', time: '30 sniffs per scent · ≥ 3 sessions', cam: 'prep', pose: {at: 'shelf', lid: 'plain', oled: ['READY', 'next jar'], cam: 'prep'},
+      setLid(j, 'plain'); j.g.attach(j.lid); j.lid.position.set(0, LIDY + 1, 0); flow = 'flush'; await countdown('Flush', 120, 4000, tk, 'Flush'); }},
+  {t: 'Repeat in a shuffled order', time: '30 sniffs per scent · ≥ 3 sessions', cam: 'prep', pose: {at: 'shelf', lid: 'plain', oled: ['Ready', 'next jar'], cam: 'prep'},
     p: 'Test the five jars in blocks. Inside each block the order is shuffled, so time of day and sensor drift can’t line up with one scent.',
     li: ['30 sniffs per scent and 30 blanks: 150 sniffs, about 4 min each.', 'Spread them over at least 3 sessions on different days.', 'Hold one scent back (for example cinnamon) to test “not sure”.'],
     why: 'Shuffling and several days are what make the final accuracy honest.',
@@ -297,7 +313,7 @@ new ResizeObserver(resize).observe(viewer); resize();
 let last = performance.now();
 function frame(now) {
   const dt = Math.min(.05, (now - last) / 1000); last = now;
-  stepTweens(now); updateFlow(dt); controls.update(); renderer.render(scene, camera); requestAnimationFrame(frame);
+  stepTweens(now); updateFlow(dt); updateCable(); controls.update(); renderer.render(scene, camera); requestAnimationFrame(frame);
 }
 requestAnimationFrame(frame);
 
@@ -311,7 +327,8 @@ $('#protocol').innerHTML = `
 
 <h2>What you need</h2>
 ${T([
-  ['POM-1, assembled and calibrated', '1', 'see the cad folder for the build'],
+  ['POM-1, assembled', '1', 'see the cad folder for the build'],
+  ['Laptop with Chrome or Edge + USB-C cable', '1', 'runs the POM-1 app: live signals, results, saving and training'],
   ['Printed test stand', '1', 'cad/out/stl/pom1_rig_stand.stl · plate down, no supports · about 156 g'],
   ['Printed jar coupler + foam ring (Ø 37/31, 3 mm)', '1', 'cad/out/stl/pom1_rig_coupler.stl · 12 g'],
   ['250 mL regular-mouth jars with bands and flat lids', '6', 'one per scent + blank, one spare. Measure yours: the rig assumes 98 mm to the rim'],
@@ -335,18 +352,18 @@ ${T([
 <li>Same room, doors and windows closed, 20–25 °C. No cooking, perfume or cleaning products.</li>
 <li>Wash jars, lids and the coupler with unscented detergent and let them air-dry. Keep one jar per scent.</li>
 <li>Weigh samples into their jars, seal with a plain lid and band, wait <b>15 min</b>.</li>
-<li>Power POM-1 with no jar. Warm up <b>30 min</b> (first ever use: 24–48 h burn-in).</li>
-<li>Record a <b>60 s</b> clean-air baseline. Log room temperature and humidity.</li>
+<li>Plug POM-1 into the laptop and open the POM-1 app (Chrome or Edge). Warm up <b>30 min</b> with no jar (first ever use: 24–48 h burn-in).</li>
+<li>Press <b>Baseline</b> in the app: 60 s of clean air. Log room temperature and humidity.</li>
 </ol>
 
 <h2>One sniff</h2>
 ${T([
   ['1', 'Swap the plain lid for the coupler', '≤ 5 s', 'same movement every time'],
   ['2', 'Lift POM-1, slide the jar in, set POM-1 down', '≈ 5 s', 'collar through the slot, foam seals the intake'],
-  ['3', 'Fan pulse', '1 s', 'pulls ≈ 0.4 L, three chamber volumes'],
+  ['3', 'Press Sniff in the app: fan pulse', '1 s', 'pulls ≈ 0.4 L, three chamber volumes'],
   ['4', 'Fan off, hold and record', '60 s', '≥ 3 heater cycles; use the last ones'],
-  ['5', 'Write down the guess and confidence', '≈ 10 s', 'next to the true label'],
-  ['6', 'Remove the jar, lid back on, flush', '≥ 120 s', 'until readings are within 5 % of baseline'],
+  ['5', 'Choose the true label in the app and press Save sniff', '≈ 10 s', 'the app keeps its guess next to the truth'],
+  ['6', 'Remove the jar, lid back on, press Flush', '≥ 120 s', 'until the traces are back within 5 % of baseline'],
   ['7', 'Rest that jar 10 min before sniffing it again', '', 'or prepare a fresh one'],
 ], ['#', 'Action', 'Time', 'Check'])}
 
@@ -367,7 +384,7 @@ ${T([
 </ul>
 
 <h2>Log sheet</h2>
-<p>One row per sniff. POM-1 writes its own sensor file; this sheet records what the device cannot know.</p>
+<p>The app saves each sniff with its label and session and exports them as CSV. This sheet records what the app cannot know: room conditions, sample batch, anything unusual.</p>
 <p><button class="btn" id="csv" type="button">Download the log template (.csv)</button></p>
 
 <h2>Safety and limits</h2>

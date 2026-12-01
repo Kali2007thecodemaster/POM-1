@@ -152,8 +152,8 @@ ELEC = [
     ("ESP32-S3-DevKitC-1", 10, s3(24, 51, 0)), ("3010 fan", 6, s3(36, 9, 0)),
     ("MQ-3 module", 8, s3(-24, 22, 3)), ("MQ-135 module", 9, s3(24, 24, 3)),
     ("BME688 breakout", 1.5, s3(0, 19.4, 0)), ("ADS1115 breakout", 2, s3(-42, 50, 10)),
-    ("SH1106 OLED + standoffs", 8, s3(0, 52, 30)), ("Carrier board 104x88 + headers + parts", 32, s3(0, 42, 4)),
-    ("Screws + heat-set inserts", 14, s3(0, 25, 0)), ("Acrylic window 40x26x2", 2.5, s3(0, 59, 27.5)),
+    ("Carrier board 104x70 + headers + parts", 27, s3(0, 42, 0)),
+    ("Screws + heat-set inserts", 14, s3(0, 25, 0)),
     ("4 silicone feet", 4, s3(0, -2.5, 0)),
 ]
 tot_m = sum(v["g"] for v in mass_parts.values()) + sum(e[1] for e in ELEC)
@@ -195,10 +195,10 @@ a, t = C.P["W"] - 2 * C.P["WALL"], C.P["LID_T"]
 D = E_PETG * t ** 3 / (12 * (1 - NU ** 2))
 press = 20.0
 w20 = 0.0116 * press * a ** 2 / D
-oled_gap = C.TOP_Y - 56.83
-report["lid_press"] = {"press_N": press, "centre_deflection_mm": round(w20, 2), "gap_to_oled_glass_mm": round(oled_gap, 2),
-                       "press_to_touch_oled_N": round(oled_gap / w20 * press, 0),
-                       "note": "window and pocket sit 27.5 mm off-centre; plate-with-hole stiffness loss ignored"}
+oled_gap = C.TOP_Y - 54.0          # tallest parts under the lid: ESP32 module and ADS1115 at y = 54
+report["lid_press"] = {"press_N": press, "centre_deflection_mm": round(w20, 2), "gap_to_tallest_part_mm": round(oled_gap, 2),
+                       "press_to_touch_parts_N": round(oled_gap / w20 * press, 0),
+                       "note": "solid lid; simply supported edges are a conservative assumption (the hooks add some clamping)"}
 
 # ---------- 5. air path and heat
 grille = len([1 for _ in range(1)])
@@ -235,13 +235,11 @@ ENV = {
     "MQ-3 board": ebox(21, 18.6, 20.2, 40, -24, 0), "MQ-3 cap": C.cyl3(8.4, 20.2, 9.3, -24, 6),
     "MQ-135 board": ebox(21, 18.6, 20.2, 40, 24, 0), "MQ-135 cap": C.cyl3(9.0, 20.2, 17.0, 24, 6),
     "BME688": ebox(17.8, 18.6, 21.6, 25.4, 0, 0),
-    "carrier board": ebox(104, 39.0, 40.6, 88, 0, 9),
+    "carrier board": ebox(104, 39.0, 40.6, 70, 0, 0),
     "female headers": ebox(56, 40.6, 49.1, 25.4, 24, 0),
     "ESP32 board": ebox(62.74, 49.1, 54.0, 25.4, 24, 0),
     "USB-C plug (12.35 x 6.5)": ebox(20, 52.3 - 3.25, 52.3 + 3.25, 12.35, 55.4 + 10, 6.2).edges("|X").fillet(1.5),
     "ADS1115": ebox(17.8, 49.1, 54.0, 25.4, -42, 10),
-    "OLED board + glass": ebox(35.4, 54.2, 56.83, 33.5, 0, 30),
-    "OLED standoffs": ebox(35.2, 40.6, 54.2, 33.2, 0, 30),
     "M3 x 30 heads": ebox(102, 40.6, 43.6, 66, 0, 0).cut(ebox(90, 40.6, 43.6, 54, 0, 0)),
 }
 hits = []
@@ -260,11 +258,11 @@ report["interference"] = hits or "none"
 # clearances that matter
 report["clearances_mm"] = {
     "MQ-135 cap top to carrier underside": round(39.0 - 37.2, 1),
-    "OLED glass to lid underside": round(oled_gap, 2),
+    "ESP32 / ADS1115 tops to lid underside": round(oled_gap, 2),
     "fan top to chamber floor (foam ring)": round(C.P["CH_Y0"] - 14.0, 1),
     "hook outer face to wall": Hk["clear"],
     "USB-C plug to cut-out, each side": round((C.P["USB"]["w"] - 12.35) / 2, 2),
-    "carrier front edge to front hook at full deflection": round(C.P["W"] / 2 - C.P["WALL"] - C.P["HOOK"]["clear"] - C.P["HOOK"]["t"] - (C.P["HOOK"]["undercut"] - C.P["HOOK"]["clear"]) - 53.0, 2),
+    "carrier front edge to front hook at full deflection": round(C.P["W"] / 2 - C.P["WALL"] - C.P["HOOK"]["clear"] - C.P["HOOK"]["t"] - (C.P["HOOK"]["undercut"] - C.P["HOOK"]["clear"]) - 35.0, 2),
     "fan cable channel, chamber to housing wall": round(C.P["W"] / 2 - C.P["WALL"] - C.P["CH_OUT"][0] / 2, 1),
 }
 # cable bends: S-bend radius for an offset d over a rise h is (d^2 + h^2) / (4 d)
@@ -273,7 +271,8 @@ report["cable_bends"] = {
     "MQ pins -> carrier pass-through (8 mm offset, 10 mm rise), radius mm": round(sb(8, 10), 1),
     "fan lead over carrier edge, radius mm (3 mm fillet on the corner)": 3.0,
     "26 AWG hook-up wire, 1.3 mm OD: static minimum ~ 3 x OD": 3.9,
-    "OLED and lid": "OLED stays on the carrier, so opening the lid moves no cable",
+    "lid": "nothing is mounted to the lid, so opening it moves no cable",
+    "USB-C": "use a right-angle cable to cut the side load on the port",
     "MQ harness pass-through": "holes at (+-33, -27), inside the chamber and clear of the J2/J3 plugs",
 }
 json.dump(report, open(f"{OUT}/report.json", "w"), indent=1, default=lambda o: o.tolist() if hasattr(o, "tolist") else str(o))

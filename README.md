@@ -6,8 +6,8 @@ This repo holds the project's one-page site: an interactive Three.js model of th
 
 **Status:** concept and build plan. The device has not been built or tested yet. Readouts on the site are made-up examples.
 
-## Hardware (about $70.51 in bought parts)
-ESP32-S3-DevKitC-1 · Bosch BME688 · MQ-3 · MQ-135 · ADS1115 · SH1106 1.3″ OLED · 3010 blower fan, in a 3D-printed PETG case with an acrylic lid.
+## Hardware (about $60.52 in bought parts)
+ESP32-S3-DevKitC-1 · Bosch BME688 · MQ-3 · MQ-135 · ADS1115 · 3010 blower fan, in a 3D-printed PETG case. No screen: it plugs into a computer over USB-C.
 
 ## Printable enclosure
 Four PETG parts that print without supports on a 220 mm bed, about 160 g of filament in total. The lid snaps on, and the rest is held with M3 screws in heat-set inserts. [`cad/`](cad/) holds the parametric CadQuery model, the STL and STEP files, a 1:1 drilling template for the carrier, and checks for collisions, snap-fit strain, lid stiffness, centre of gravity and tipping, airflow and heat. The website's 3D model uses these same meshes.
@@ -16,9 +16,9 @@ Four PETG parts that print without supports on a 220 mm bed, about 160 g of fila
 1. **Sniff** – the fan pulls air from a sample jar over the sensors.
 2. **Read** – the readings become a 14-number fingerprint.
 3. **Recognise** – the chip finds the closest learned fingerprint.
-4. **Show** – the screen shows the scent and its OpenPOM smell words.
+4. **Show** – the browser app on your computer shows the scent, its OpenPOM smell words and how sure it is.
 
-Training happens once on a laptop (scikit-learn + OpenPOM in Google Colab), then a small model file is copied onto the device.
+Teaching and recognition happen in the [browser app](app/) (Chrome or Edge, Web Serial): save labelled sniffs, press Train, see accuracy on held-out sessions. No reflashing. OpenPOM's words come from one Colab run. Details: [SOFTWARE.md](SOFTWARE.md).
 
 ## The site
 - `index.html` – the built, self-contained page (open it directly or via GitHub Pages).
